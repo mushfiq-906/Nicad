@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"d:\\\\Thesis\\\\NiCad-6.2\" -Directory)",
+      "Bash(Select-Object -Property Name)",
+      "Bash(pacman -S --noconfirm parallel)",
+      "Bash(command -v perl)",
+      "Bash(perl --version)",
+      "Bash(command -v winget.exe)",
+      "Bash(command -v winget)",
+      "Bash(command -v choco.exe)",
+      "Bash(command -v choco)",
+      "Bash(command -v scoop.exe)",
+      "Bash(~/bin/parallel --version)",
+      "Read(//c/Users/USER/bin/**)",
+      "Bash(command -v parallel)",
+      "Bash(parallel --will-cite -j 3 echo \"got {}\")"
+    ]
+  }
+}

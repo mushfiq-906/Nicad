@@ -1,0 +1,601 @@
+<clones>
+<systeminfo processor="nicad6" system="JHotDraw" granularity="blocks-blind" threshold="30%" minlines="10" maxlines="2500"/>
+<cloneinfo npcs="4543" npairs="119"/>
+<runinfo ncompares="69981" cputime="46"/>
+
+<clone nlines="42" similarity="100">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="417" endline="470" pcid="998"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="477" endline="529" pcid="1007"></source>
+</clone>
+
+<clone nlines="23" similarity="71">
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="171" endline="195" pcid="1600"></source>
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="230" endline="251" pcid="1606"></source>
+</clone>
+
+<clone nlines="30" similarity="100">
+<source file="examples/JHotDraw/util/Bounds.java" startline="388" endline="417" pcid="3894"></source>
+<source file="examples/JHotDraw/util/Bounds.java" startline="418" endline="447" pcid="3903"></source>
+</clone>
+
+<clone nlines="27" similarity="71">
+<source file="examples/JHotDraw/figures/TextFigure.java" startline="188" endline="212" pcid="2225"></source>
+<source file="examples/JHotDraw/contrib/TextAreaFigure.java" startline="652" endline="684" pcid="1359"></source>
+</clone>
+
+<clone nlines="21" similarity="100">
+<source file="examples/JHotDraw/figures/ElbowHandle.java" startline="86" endline="109" pcid="1818"></source>
+<source file="examples/JHotDraw/figures/ElbowHandle.java" startline="111" endline="133" pcid="1821"></source>
+</clone>
+
+<clone nlines="21" similarity="77">
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="201" endline="223" pcid="1603"></source>
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="230" endline="251" pcid="1606"></source>
+</clone>
+
+<clone nlines="19" similarity="100">
+<source file="examples/JHotDraw/samples/nothing/NothingApplet.java" startline="28" endline="54" pcid="2518"></source>
+<source file="examples/JHotDraw/samples/nothing/NothingApp.java" startline="37" endline="63" pcid="2516"></source>
+</clone>
+
+<clone nlines="19" similarity="76">
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="201" endline="223" pcid="1603"></source>
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="257" endline="276" pcid="1609"></source>
+</clone>
+
+<clone nlines="23" similarity="93">
+<source file="examples/JHotDraw/contrib/TextAreaTool.java" startline="322" endline="348" pcid="1426"></source>
+<source file="examples/JHotDraw/contrib/TextAreaTool.java" startline="359" endline="386" pcid="1433"></source>
+</clone>
+
+<clone nlines="20" similarity="93">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="359" endline="384" pcid="988"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="386" endline="410" pcid="993"></source>
+</clone>
+
+<clone nlines="17" similarity="80">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="173" endline="191" pcid="958"></source>
+<source file="examples/JHotDraw/contrib/JPanelDesktop.java" startline="35" endline="51" pcid="910"></source>
+</clone>
+
+<clone nlines="19" similarity="73">
+<source file="examples/JHotDraw/samples/javadraw/JavaDrawApp.java" startline="158" endline="174" pcid="2416"></source>
+<source file="examples/JHotDraw/samples/javadraw/JavaDrawApp.java" startline="176" endline="195" pcid="2419"></source>
+</clone>
+
+<clone nlines="16" similarity="78">
+<source file="examples/JHotDraw/applet/DrawApplet.java" startline="461" endline="475" pcid="53"></source>
+<source file="examples/JHotDraw/applet/DrawApplet.java" startline="477" endline="494" pcid="56"></source>
+</clone>
+
+<clone nlines="19" similarity="92">
+<source file="examples/JHotDraw/contrib/WindowMenu.java" startline="80" endline="97" pcid="1494"></source>
+<source file="examples/JHotDraw/contrib/CTXWindowMenu.java" startline="154" endline="172" pcid="348"></source>
+</clone>
+
+<clone nlines="18" similarity="71">
+<source file="examples/JHotDraw/contrib/NestedCreationTool.java" startline="32" endline="47" pcid="1084"></source>
+<source file="examples/JHotDraw/contrib/CompositeFigureCreationTool.java" startline="34" endline="52" pcid="294"></source>
+</clone>
+
+<clone nlines="18" similarity="92">
+<source file="examples/JHotDraw/standard/ChangeConnectionHandle.java" startline="92" endline="111" pcid="2891"></source>
+<source file="examples/JHotDraw/standard/ConnectionHandle.java" startline="74" endline="93" pcid="3053"></source>
+</clone>
+
+<clone nlines="18" similarity="84">
+<source file="examples/JHotDraw/samples/javadraw/JavaDrawApp.java" startline="158" endline="174" pcid="2416"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="364" endline="381" pcid="120"></source>
+</clone>
+
+<clone nlines="16" similarity="83">
+<source file="examples/JHotDraw/contrib/PolygonScaleHandle.java" startline="87" endline="109" pcid="1187"></source>
+<source file="examples/JHotDraw/contrib/TriangleRotationHandle.java" startline="79" endline="98" pcid="1469"></source>
+</clone>
+
+<clone nlines="15" similarity="83">
+<source file="examples/JHotDraw/contrib/html/URLContentProducer.java" startline="66" endline="83" pcid="902"></source>
+<source file="examples/JHotDraw/contrib/html/ResourceContentProducer.java" startline="62" endline="79" pcid="859"></source>
+</clone>
+
+<clone nlines="18" similarity="100">
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="102" endline="124" pcid="1772"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="130" endline="151" pcid="1778"></source>
+</clone>
+
+<clone nlines="15" similarity="90">
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="913" endline="926" pcid="199"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="931" endline="947" pcid="203"></source>
+</clone>
+
+<clone nlines="13" similarity="90">
+<source file="examples/JHotDraw/contrib/PolygonScaleHandle.java" startline="164" endline="176" pcid="1198"></source>
+<source file="examples/JHotDraw/contrib/TriangleRotationHandle.java" startline="143" endline="155" pcid="1480"></source>
+</clone>
+
+<clone nlines="13" similarity="72">
+<source file="examples/JHotDraw/contrib/TriangleRotationHandle.java" startline="143" endline="155" pcid="1480"></source>
+<source file="examples/JHotDraw/contrib/PolygonHandle.java" startline="83" endline="96" pcid="1177"></source>
+</clone>
+
+<clone nlines="14" similarity="100">
+<source file="examples/JHotDraw/util/UndoCommand.java" startline="39" endline="58" pcid="4456"></source>
+<source file="examples/JHotDraw/util/RedoCommand.java" startline="33" endline="51" pcid="4250"></source>
+</clone>
+
+<clone nlines="14" similarity="72">
+<source file="examples/JHotDraw/applet/DrawApplet.java" startline="461" endline="475" pcid="53"></source>
+<source file="examples/JHotDraw/samples/javadraw/JavaDrawViewer.java" startline="56" endline="68" pcid="2449"></source>
+</clone>
+
+<clone nlines="14" similarity="72">
+<source file="examples/JHotDraw/figures/UngroupCommand.java" startline="77" endline="94" pcid="2326"></source>
+<source file="examples/JHotDraw/standard/ConnectionTool.java" startline="396" endline="412" pcid="3130"></source>
+</clone>
+
+<clone nlines="13" similarity="72">
+<source file="examples/JHotDraw/contrib/PolygonScaleHandle.java" startline="164" endline="176" pcid="1198"></source>
+<source file="examples/JHotDraw/contrib/PolygonHandle.java" startline="83" endline="96" pcid="1177"></source>
+</clone>
+
+<clone nlines="12" similarity="72">
+<source file="examples/JHotDraw/standard/BoxHandleKit.java" startline="141" endline="152" pcid="2825"></source>
+<source file="examples/JHotDraw/contrib/PolygonScaleHandle.java" startline="164" endline="176" pcid="1198"></source>
+</clone>
+
+<clone nlines="12" similarity="72">
+<source file="examples/JHotDraw/figures/RadiusHandle.java" startline="111" endline="121" pcid="2146"></source>
+<source file="examples/JHotDraw/contrib/PolygonScaleHandle.java" startline="164" endline="176" pcid="1198"></source>
+</clone>
+
+<clone nlines="14" similarity="80">
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="673" endline="686" pcid="3704"></source>
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="694" endline="707" pcid="3708"></source>
+</clone>
+
+<clone nlines="14" similarity="70">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="469" endline="482" pcid="2998"></source>
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="490" endline="504" pcid="3002"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="448" endline="458" pcid="2995"></source>
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="490" endline="504" pcid="3002"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/figures/RadiusHandle.java" startline="111" endline="121" pcid="2146"></source>
+<source file="examples/JHotDraw/contrib/PolygonHandle.java" startline="83" endline="96" pcid="1177"></source>
+</clone>
+
+<clone nlines="12" similarity="90">
+<source file="examples/JHotDraw/figures/PolyLineHandle.java" startline="97" endline="108" pcid="2124"></source>
+<source file="examples/JHotDraw/contrib/PolygonHandle.java" startline="83" endline="96" pcid="1177"></source>
+</clone>
+
+<clone nlines="13" similarity="80">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="277" endline="289" pcid="977"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="130" endline="141" pcid="420"></source>
+</clone>
+
+<clone nlines="14" similarity="100">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+</clone>
+
+<clone nlines="14" similarity="100">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="152" endline="165" pcid="954"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="14" similarity="100">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="137" endline="150" pcid="950"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="122" endline="135" pcid="946"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/standard/SendToBackCommand.java" startline="64" endline="77" pcid="3566"></source>
+<source file="examples/JHotDraw/standard/AlignCommand.java" startline="161" endline="177" pcid="2792"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/standard/ChangeAttributeCommand.java" startline="79" endline="93" pcid="2860"></source>
+<source file="examples/JHotDraw/standard/AlignCommand.java" startline="161" endline="177" pcid="2792"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/standard/AlignCommand.java" startline="161" endline="177" pcid="2792"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="189" endline="203" pcid="1791"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/standard/AlignCommand.java" startline="161" endline="177" pcid="2792"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="173" endline="187" pcid="1787"></source>
+</clone>
+
+<clone nlines="11" similarity="100">
+<source file="examples/JHotDraw/samples/pert/PertApplet.java" startline="27" endline="41" pcid="2519"></source>
+<source file="examples/JHotDraw/samples/pert/PertApplication.java" startline="31" endline="49" pcid="2521"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/contrib/PolygonFigure.java" startline="429" endline="447" pcid="1162"></source>
+<source file="examples/JHotDraw/figures/PolyLineConnector.java" startline="55" endline="74" pcid="2037"></source>
+</clone>
+
+<clone nlines="12" similarity="70">
+<source file="examples/JHotDraw/figures/PolyLineConnector.java" startline="55" endline="74" pcid="2037"></source>
+<source file="examples/JHotDraw/figures/PolyLineConnector.java" startline="77" endline="87" pcid="2040"></source>
+</clone>
+
+<clone nlines="13" similarity="70">
+<source file="examples/JHotDraw/standard/PasteCommand.java" startline="88" endline="102" pcid="3438"></source>
+<source file="examples/JHotDraw/standard/ConnectionTool.java" startline="396" endline="412" pcid="3130"></source>
+</clone>
+
+<clone nlines="11" similarity="77">
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="922" endline="933" pcid="3751"></source>
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="956" endline="965" pcid="3757"></source>
+</clone>
+
+<clone nlines="11" similarity="77">
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="922" endline="933" pcid="3751"></source>
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="939" endline="948" pcid="3754"></source>
+</clone>
+
+<clone nlines="13" similarity="77">
+<source file="examples/JHotDraw/standard/SendToBackCommand.java" startline="64" endline="77" pcid="3566"></source>
+<source file="examples/JHotDraw/standard/ChangeAttributeCommand.java" startline="79" endline="93" pcid="2860"></source>
+</clone>
+
+<clone nlines="13" similarity="77">
+<source file="examples/JHotDraw/standard/SendToBackCommand.java" startline="64" endline="77" pcid="3566"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="189" endline="203" pcid="1791"></source>
+</clone>
+
+<clone nlines="13" similarity="77">
+<source file="examples/JHotDraw/standard/SendToBackCommand.java" startline="64" endline="77" pcid="3566"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="173" endline="187" pcid="1787"></source>
+</clone>
+
+<clone nlines="12" similarity="88">
+<source file="examples/JHotDraw/standard/ChopBoxConnector.java" startline="41" endline="54" pcid="2933"></source>
+<source file="examples/JHotDraw/standard/ChopBoxConnector.java" startline="56" endline="69" pcid="2936"></source>
+</clone>
+
+<clone nlines="13" similarity="77">
+<source file="examples/JHotDraw/standard/ChangeAttributeCommand.java" startline="79" endline="93" pcid="2860"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="189" endline="203" pcid="1791"></source>
+</clone>
+
+<clone nlines="13" similarity="77">
+<source file="examples/JHotDraw/standard/ChangeAttributeCommand.java" startline="79" endline="93" pcid="2860"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="173" endline="187" pcid="1787"></source>
+</clone>
+
+<clone nlines="11" similarity="77">
+<source file="examples/JHotDraw/standard/BoxHandleKit.java" startline="141" endline="152" pcid="2825"></source>
+<source file="examples/JHotDraw/figures/RadiusHandle.java" startline="111" endline="121" pcid="2146"></source>
+</clone>
+
+<clone nlines="12" similarity="77">
+<source file="examples/JHotDraw/standard/AbstractTool.java" startline="212" endline="223" pcid="2731"></source>
+<source file="examples/JHotDraw/standard/AbstractTool.java" startline="225" endline="238" pcid="2735"></source>
+</clone>
+
+<clone nlines="11" similarity="77">
+<source file="examples/JHotDraw/figures/PolyLineHandle.java" startline="97" endline="108" pcid="2124"></source>
+<source file="examples/JHotDraw/figures/RadiusHandle.java" startline="111" endline="121" pcid="2146"></source>
+</clone>
+
+<clone nlines="13" similarity="100">
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="173" endline="187" pcid="1787"></source>
+<source file="examples/JHotDraw/figures/ConnectedTextTool.java" startline="189" endline="203" pcid="1791"></source>
+</clone>
+
+<clone nlines="12" similarity="88">
+<source file="examples/JHotDraw/figures/ScribbleTool.java" startline="57" endline="68" pcid="2179"></source>
+<source file="examples/JHotDraw/contrib/PolygonTool.java" startline="61" endline="73" pcid="1207"></source>
+</clone>
+
+<clone nlines="11" similarity="100">
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="638" endline="650" pcid="3698"></source>
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="385" endline="396" pcid="1629"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="434" endline="443" pcid="2992"></source>
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="533" endline="544" pcid="3677"></source>
+</clone>
+
+<clone nlines="10" similarity="87">
+<source file="examples/JHotDraw/standard/SendToBackCommand.java" startline="35" endline="44" pcid="3561"></source>
+<source file="examples/JHotDraw/standard/ChangeAttributeCommand.java" startline="43" endline="52" pcid="2855"></source>
+</clone>
+
+<clone nlines="10" similarity="100">
+<source file="examples/JHotDraw/standard/BringToFrontCommand.java" startline="35" endline="44" pcid="2846"></source>
+<source file="examples/JHotDraw/standard/SendToBackCommand.java" startline="35" endline="44" pcid="3561"></source>
+</clone>
+
+<clone nlines="11" similarity="100">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+</clone>
+
+<clone nlines="11" similarity="87">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="84" endline="94" pcid="410"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="11" similarity="87">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="96" endline="106" pcid="413"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/DesktopEventService.java" startline="111" endline="121" pcid="416"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="434" endline="443" pcid="2992"></source>
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="448" endline="458" pcid="2995"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/standard/ChangeConnectionHandle.java" startline="174" endline="185" pcid="2905"></source>
+<source file="examples/JHotDraw/standard/ConnectionTool.java" startline="314" endline="324" pcid="3115"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/standard/ChangeConnectionHandle.java" startline="174" endline="185" pcid="2905"></source>
+<source file="examples/JHotDraw/standard/ConnectionHandle.java" startline="142" endline="152" pcid="3066"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="434" endline="443" pcid="2992"></source>
+<source file="examples/JHotDraw/standard/ChangeConnectionHandle.java" startline="174" endline="185" pcid="2905"></source>
+</clone>
+
+<clone nlines="10" similarity="87">
+<source file="examples/JHotDraw/standard/BringToFrontCommand.java" startline="35" endline="44" pcid="2846"></source>
+<source file="examples/JHotDraw/standard/ChangeAttributeCommand.java" startline="43" endline="52" pcid="2855"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="333" endline="344" pcid="984"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="497" endline="508" pcid="1010"></source>
+</clone>
+
+<clone nlines="11" similarity="87">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="497" endline="508" pcid="1010"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="516" endline="526" pcid="1013"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="397" endline="407" pcid="995"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="497" endline="508" pcid="1010"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="371" endline="381" pcid="990"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="497" endline="508" pcid="1010"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="333" endline="344" pcid="984"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="437" endline="448" pcid="1001"></source>
+</clone>
+
+<clone nlines="11" similarity="87">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="437" endline="448" pcid="1001"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="457" endline="467" pcid="1004"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="397" endline="407" pcid="995"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="437" endline="448" pcid="1001"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="371" endline="381" pcid="990"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="437" endline="448" pcid="1001"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="333" endline="344" pcid="984"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="516" endline="526" pcid="1013"></source>
+</clone>
+
+<clone nlines="11" similarity="75">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="333" endline="344" pcid="984"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="457" endline="467" pcid="1004"></source>
+</clone>
+
+<clone nlines="10" similarity="71">
+<source file="examples/JHotDraw/util/Iconkit.java" startline="115" endline="124" pcid="4150"></source>
+<source file="examples/JHotDraw/standard/NullDrawingView.java" startline="417" endline="426" pcid="3407"></source>
+</clone>
+
+<clone nlines="10" similarity="100">
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="939" endline="948" pcid="3754"></source>
+<source file="examples/JHotDraw/standard/StandardDrawingView.java" startline="956" endline="965" pcid="3757"></source>
+</clone>
+
+<clone nlines="11" similarity="100">
+<source file="examples/JHotDraw/standard/FigureAndEnumerator.java" startline="30" endline="41" pcid="3270"></source>
+<source file="examples/JHotDraw/standard/HandleAndEnumerator.java" startline="33" endline="44" pcid="3316"></source>
+</clone>
+
+<clone nlines="10" similarity="100">
+<source file="examples/JHotDraw/standard/ConnectionHandle.java" startline="142" endline="152" pcid="3066"></source>
+<source file="examples/JHotDraw/standard/ConnectionTool.java" startline="314" endline="324" pcid="3115"></source>
+</clone>
+
+<clone nlines="10" similarity="71">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="434" endline="443" pcid="2992"></source>
+<source file="examples/JHotDraw/standard/ConnectionTool.java" startline="314" endline="324" pcid="3115"></source>
+</clone>
+
+<clone nlines="10" similarity="71">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="434" endline="443" pcid="2992"></source>
+<source file="examples/JHotDraw/standard/ConnectionHandle.java" startline="142" endline="152" pcid="3066"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="277" endline="289" pcid="2968"></source>
+<source file="examples/JHotDraw/standard/CompositeFigure.java" startline="291" endline="301" pcid="2971"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="808" endline="817" pcid="179"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="808" endline="817" pcid="179"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="10" similarity="100">
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="819" endline="828" pcid="182"></source>
+<source file="examples/JHotDraw/application/DrawApplication.java" startline="830" endline="839" pcid="185"></source>
+</clone>
+
+<clone nlines="10" similarity="71">
+<source file="examples/JHotDraw/contrib/dnd/DNDHelper.java" startline="344" endline="355" pcid="497"></source>
+<source file="examples/JHotDraw/contrib/dnd/DNDHelper.java" startline="356" endline="368" pcid="500"></source>
+</clone>
+
+<clone nlines="10" similarity="71">
+<source file="examples/JHotDraw/figures/LineConnection.java" startline="187" endline="196" pcid="1964"></source>
+<source file="examples/JHotDraw/figures/LineConnection.java" startline="201" endline="210" pcid="1967"></source>
+</clone>
+
+<clone nlines="11" similarity="100">
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="414" endline="423" pcid="1633"></source>
+<source file="examples/JHotDraw/contrib/zoom/ZoomDrawingView.java" startline="425" endline="434" pcid="1636"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="397" endline="407" pcid="995"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="516" endline="526" pcid="1013"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="371" endline="381" pcid="990"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="516" endline="526" pcid="1013"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="397" endline="407" pcid="995"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="457" endline="467" pcid="1004"></source>
+</clone>
+
+<clone nlines="10" similarity="85">
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="371" endline="381" pcid="990"></source>
+<source file="examples/JHotDraw/contrib/MDIDesktopPane.java" startline="457" endline="467" pcid="1004"></source>
+</clone>
+
+</clones>

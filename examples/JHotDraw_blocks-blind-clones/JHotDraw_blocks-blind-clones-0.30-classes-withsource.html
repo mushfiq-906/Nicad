@@ -1,0 +1,3181 @@
+<html>
+<head>
+    <title>NiCad6 Clone Report</title>
+    <style type="text/css">
+        body {font-family:sans-serif;}
+        table {background-color:white; border:0px; padding:0px; border-spacing:4px; width:auto; margin-left:30px; margin-right:auto;}
+        td {background-color:rgba(192,212,238,0.8); border:0px; padding:8px; width:auto; vertical-align:top; border-radius:8px}
+        pre {background-color:white; padding:4px;}
+        a {color:darkblue;}
+    </style>
+</head>
+<body>
+<h2>NiCad6 Clone Report</h2>
+<table>
+<tr style="font-size:14pt">
+<td><b>System:</b> &nbsp; JHotDraw</td>
+<td><b>Clone pairs:</b> &nbsp; 119</td>
+<td><b>Clone classes:</b> &nbsp; 41</td>
+</tr>
+<tr style="font-size:12pt">
+<td style="background-color:white">Clone type: &nbsp; 3-2</td>
+<td style="background-color:white">Granularity: &nbsp; blocks-blind</td>
+<td style="background-color:white">Max diff threshold: &nbsp; 30%</td>
+<td style="background-color:white">Clone size: &nbsp; 10 - 2500 lines</td>
+<td style="background-color:white">Total blocks-blind: &nbsp; 4543</td>
+</tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 1:</b> &nbsp; 3 fragments, nominal size 15 lines, similarity 72%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag53')" href="javascript:;">
+JHotDraw/applet/DrawApplet.java: 461-475
+</a>
+<div class="mid" id="frag53" style="display:none"><pre>
+	private void readFromStorableInput(String filename) {
+		try {
+			URL url = new URL(getCodeBase(), filename);
+			InputStream stream = url.openStream();
+			StorableInput input = new StorableInput(stream);
+			fDrawing.release();
+
+			fDrawing = (Drawing)input.readStorable();
+			view().setDrawing(fDrawing);
+		}
+		catch (IOException e) {
+			initDrawing();
+			showStatus("Error:" + e);
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag56')" href="javascript:;">
+JHotDraw/applet/DrawApplet.java: 477-494
+</a>
+<div class="mid" id="frag56" style="display:none"><pre>
+	private void readFromObjectInput(String filename) {
+		try {
+			URL url = new URL(getCodeBase(), filename);
+			InputStream stream = url.openStream();
+			ObjectInput input = new ObjectInputStream(stream);
+			fDrawing.release();
+			fDrawing = (Drawing)input.readObject();
+			view().setDrawing(fDrawing);
+		}
+		catch (IOException e) {
+			initDrawing();
+			showStatus("Error: " + e);
+		}
+		catch (ClassNotFoundException e) {
+			initDrawing();
+			showStatus("Class not found: " + e);
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2449')" href="javascript:;">
+JHotDraw/samples/javadraw/JavaDrawViewer.java: 56-68
+</a>
+<div class="mid" id="frag2449" style="display:none"><pre>
+	private void loadDrawing(String filename) {
+		try {
+			URL url = new URL(getCodeBase(), filename);
+			InputStream stream = url.openStream();
+			StorableInput reader = new StorableInput(stream);
+			fDrawing = (Drawing)reader.readStorable();
+		}
+		catch (IOException e) {
+			fDrawing = createDrawing();
+			System.err.println("Error when Loading: " + e);
+			showStatus("Error when Loading: " + e);
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 2:</b> &nbsp; 3 fragments, nominal size 18 lines, similarity 73%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag120')" href="javascript:;">
+JHotDraw/application/DrawApplication.java: 364-381
+</a>
+<div class="mid" id="frag120" style="display:none"><pre>
+	protected JMenu createDebugMenu() {
+		CommandMenu menu = new CommandMenu("Debug");
+
+		Command cmd = new AbstractCommand("Simple Update", this) {
+			public void execute() {
+				this.view().setDisplayUpdate(new SimpleUpdateStrategy());
+			}
+		};
+		menu.add(cmd);
+
+		cmd = new AbstractCommand("Buffered Update", this) {
+			public void execute() {
+				this.view().setDisplayUpdate(new BufferedUpdateStrategy());
+			}
+		};
+		menu.add(cmd);
+		return menu;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2416')" href="javascript:;">
+JHotDraw/samples/javadraw/JavaDrawApp.java: 158-174
+</a>
+<div class="mid" id="frag2416" style="display:none"><pre>
+	protected JMenu createAnimationMenu() {
+		CommandMenu menu = new CommandMenu("Animation");
+		Command cmd = new AbstractCommand("Start Animation", this) {
+			public void execute() {
+				startAnimation();
+			}
+		};
+		menu.add(cmd);
+
+		cmd = new AbstractCommand("Stop Animation", this) {
+			public void execute() {
+				endAnimation();
+			}
+		};
+		menu.add(cmd);
+		return menu;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2419')" href="javascript:;">
+JHotDraw/samples/javadraw/JavaDrawApp.java: 176-195
+</a>
+<div class="mid" id="frag2419" style="display:none"><pre>
+	protected JMenu createWindowMenu() {
+		CommandMenu menu = new CommandMenu("Window");
+		Command cmd = new AbstractCommand("New View", this) {
+			public void execute() {
+				newView();
+			}
+		};
+		menu.add(cmd);
+
+		cmd = new AbstractCommand("New Window", this, false) {
+			public void execute() {
+				newWindow(createDrawing());
+			}
+		};
+		menu.add(cmd);
+
+		menu.addSeparator();
+		menu.add(new WindowMenu("Window List", (MDIDesktopPane)getDesktop(), this));
+		return menu;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 3:</b> &nbsp; 9 fragments, nominal size 11 lines, similarity 70%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag179')" href="javascript:;">
+JHotDraw/application/DrawApplication.java: 808-817
+</a>
+<div class="mid" id="frag179" style="display:none"><pre>
+	protected void fireViewSelectionChangedEvent(DrawingView oldView, DrawingView newView) {
+		final Object[] listeners = listenerList.getListenerList();
+		ViewChangeListener vsl = null;
+		for (int i = listeners.length-2; i&gt;=0 ; i-=2) {
+			if (listeners[i] == ViewChangeListener.class) {
+				vsl = (ViewChangeListener)listeners[i+1];
+				vsl.viewSelectionChanged(oldView, newView);
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag185')" href="javascript:;">
+JHotDraw/application/DrawApplication.java: 830-839
+</a>
+<div class="mid" id="frag185" style="display:none"><pre>
+	protected void fireViewDestroyingEvent(DrawingView view) {
+		final Object[] listeners = listenerList.getListenerList();
+		ViewChangeListener vsl = null;
+		for (int i = listeners.length-2; i&gt;=0 ; i-=2) {
+			if (listeners[i] == ViewChangeListener.class) {
+				vsl = (ViewChangeListener)listeners[i+1];
+				vsl.viewDestroying( view );
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag182')" href="javascript:;">
+JHotDraw/application/DrawApplication.java: 819-828
+</a>
+<div class="mid" id="frag182" style="display:none"><pre>
+	protected void fireViewCreatedEvent(DrawingView view) {
+		final Object[] listeners = listenerList.getListenerList();
+		ViewChangeListener vsl = null;
+		for (int i = listeners.length-2; i&gt;=0 ; i-=2) {
+			if (listeners[i] == ViewChangeListener.class) {
+				vsl = (ViewChangeListener)listeners[i+1];
+				vsl.viewCreated(view);
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag950')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 137-150
+</a>
+<div class="mid" id="frag950" style="display:none"><pre>
+	private void fireDrawingViewRemovedEvent(final DrawingView dv) {
+		final Object[] listeners = listenerList.getListenerList();
+		DesktopListener dpl;
+		DesktopEvent dpe= null;
+		for (int i = listeners.length-2; i &gt;= 0; i -= 2) {
+			if (listeners[i] == DesktopListener.class) {
+				if (dpe == null) {
+					dpe = new DesktopEvent(MDIDesktopPane.this, dv);
+				}
+				dpl = (DesktopListener)listeners[i+1];
+				dpl.drawingViewRemoved(dpe);
+			}
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag946')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 122-135
+</a>
+<div class="mid" id="frag946" style="display:none"><pre>
+	private void fireDrawingViewAddedEvent(final DrawingView dv) {
+		final Object[] listeners = listenerList.getListenerList();
+		DesktopListener dpl;
+		DesktopEvent dpe = null;
+		for (int i = listeners.length-2; i &gt;= 0; i -= 2) {
+			if (listeners[i] == DesktopListener.class) {
+				if (dpe == null) {
+					dpe = new DesktopEvent(MDIDesktopPane.this, dv);
+				}
+				dpl = (DesktopListener)listeners[i+1];
+				dpl.drawingViewAdded(dpe);
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag416')" href="javascript:;">
+JHotDraw/contrib/DesktopEventService.java: 111-121
+</a>
+<div class="mid" id="frag416" style="display:none"><pre>
+	protected void fireDrawingViewSelectedEvent(final DrawingView oldView, final DrawingView newView) {
+		final Object[] listeners = listenerList.getListenerList();
+		DesktopListener dpl;
+		DesktopEvent dpe = createDesktopEvent(oldView, newView);
+		for (int i = listeners.length-2; i&gt;=0 ; i-=2)	{
+			if (listeners[i] == DesktopListener.class) {
+				dpl = (DesktopListener)listeners[i+1];
+				dpl.drawingViewSelected(dpe);
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag413')" href="javascript:;">
+JHotDraw/contrib/DesktopEventService.java: 96-106
+</a>
+<div class="mid" id="frag413" style="display:none"><pre>
+	protected void fireDrawingViewRemovedEvent(final DrawingView dv) {
+		final Object[] listeners = listenerList.getListenerList();
+		DesktopListener dpl;
+		DesktopEvent dpe = createDesktopEvent(getActiveDrawingView(), dv);
+		for (int i = listeners.length-2; i&gt;=0 ; i-=2)	{
+			if (listeners[i] == DesktopListener.class) {
+				dpl = (DesktopListener)listeners[i+1];
+				dpl.drawingViewRemoved(dpe);
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag954')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 152-165
+</a>
+<div class="mid" id="frag954" style="display:none"><pre>
+	private void fireDrawingViewSelectedEvent(final DrawingView dv) {
+		final Object[] listeners = listenerList.getListenerList();
+		DesktopListener dpl;
+		DesktopEvent dpe = null;
+		for (int i = listeners.length-2; i &gt;= 0; i -= 2) {
+			if (listeners[i] == DesktopListener.class) {
+				if (dpe == null) {
+					dpe = new DesktopEvent(MDIDesktopPane.this, dv);
+				}
+				dpl = (DesktopListener)listeners[i+1];
+				dpl.drawingViewSelected(dpe);
+			}
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag410')" href="javascript:;">
+JHotDraw/contrib/DesktopEventService.java: 84-94
+</a>
+<div class="mid" id="frag410" style="display:none"><pre>
+	protected void fireDrawingViewAddedEvent(final DrawingView dv) {
+		final Object[] listeners = listenerList.getListenerList();
+		DesktopListener dpl;
+		DesktopEvent dpe = createDesktopEvent(getActiveDrawingView(), dv);
+		for (int i = listeners.length-2; i&gt;=0 ; i-=2)	{
+			if (listeners[i] == DesktopListener.class) {
+				dpl = (DesktopListener)listeners[i+1];
+				dpl.drawingViewAdded(dpe);
+			}
+		}
+	}
+</pre></div>
+</td>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 4:</b> &nbsp; 2 fragments, nominal size 15 lines, similarity 90%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag199')" href="javascript:;">
+JHotDraw/application/DrawApplication.java: 913-926
+</a>
+<div class="mid" id="frag199" style="display:none"><pre>
+	public void promptOpen() {
+		toolDone();
+		JFileChooser openDialog = createOpenFileChooser();
+		getStorageFormatManager().registerFileFilters(openDialog);
+		if (openDialog.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+			StorageFormat foundFormat = getStorageFormatManager().findStorageFormat(openDialog.getFileFilter());
+			if (foundFormat != null) {
+				loadDrawing(foundFormat, openDialog.getSelectedFile().getAbsolutePath());
+			}
+			else {
+				showStatus("Not a valid file format: " + openDialog.getFileFilter().getDescription());
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag203')" href="javascript:;">
+JHotDraw/application/DrawApplication.java: 931-947
+</a>
+<div class="mid" id="frag203" style="display:none"><pre>
+	public void promptSaveAs() {
+		if (view() != null) {
+			toolDone();
+			JFileChooser saveDialog = createSaveFileChooser();
+			getStorageFormatManager().registerFileFilters(saveDialog);
+
+			if (saveDialog.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+				StorageFormat foundFormat = getStorageFormatManager().findStorageFormat(saveDialog.getFileFilter());
+				if (foundFormat != null) {
+					saveDrawing(foundFormat, saveDialog.getSelectedFile().getAbsolutePath());
+				}
+				else {
+					showStatus("Not a valid file format: " + saveDialog.getFileFilter().getDescription());
+				}
+			}
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 5:</b> &nbsp; 2 fragments, nominal size 18 lines, similarity 71%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag294')" href="javascript:;">
+JHotDraw/contrib/CompositeFigureCreationTool.java: 34-52
+</a>
+<div class="mid" id="frag294" style="display:none"><pre>
+	public void mouseDown(MouseEvent e, int x, int y) {
+		setView((DrawingView)e.getSource());
+		Figure figure = drawing().findFigure(e.getX(), e.getY());
+		if (figure != null) {
+			figure = figure.getDecoratedFigure();
+			if (figure instanceof CompositeFigure) {
+				setContainerFigure((CompositeFigure)figure);
+				setCreatedFigure(createFigure());
+				setAddedFigure((getContainerFigure().add(getCreatedFigure())));
+				getAddedFigure().displayBox(new Point(x, y), new Point(x, y));
+			}
+			else {
+				toolDone();
+			}
+		}
+		else {
+			toolDone();
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1084')" href="javascript:;">
+JHotDraw/contrib/NestedCreationTool.java: 32-47
+</a>
+<div class="mid" id="frag1084" style="display:none"><pre>
+	public void mouseDown(MouseEvent e, int x, int y) {
+		Figure figure = drawing().findFigure(e.getX(), e.getY());
+		if (figure != null) {
+			figure = figure.getDecoratedFigure();
+			if (figure instanceof CompositeFigure) {
+				setContainerFigure((CompositeFigure)figure);
+				super.mouseDown(e, x, y);
+			}
+			else {
+				toolDone();
+			}
+		}
+		else {
+			toolDone();
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 6:</b> &nbsp; 2 fragments, nominal size 19 lines, similarity 92%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag348')" href="javascript:;">
+JHotDraw/contrib/CTXWindowMenu.java: 154-172
+</a>
+<div class="mid" id="frag348" style="display:none"><pre>
+		for (int i = 0; i &lt; array.length; i++) {
+			ChildMenuItem menu = new ChildMenuItem(array[i]);
+			menu.setState(i == 0);
+			menu.addActionListener(
+				new ActionListener() {
+					public void actionPerformed(ActionEvent ae) {
+						JInternalFrame frame = ((ChildMenuItem)ae.getSource()).getFrame();
+						frame.moveToFront();
+						try {
+							frame.setSelected(true);
+						}
+						catch (PropertyVetoException e) {
+							e.printStackTrace();
+						}
+					}
+				});
+			menu.setIcon(array[i].getFrameIcon());
+			add(menu);
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1494')" href="javascript:;">
+JHotDraw/contrib/WindowMenu.java: 80-97
+</a>
+<div class="mid" id="frag1494" style="display:none"><pre>
+		for (int i = 0; i &lt; array.length; i++) {
+			menu = new ChildMenuItem(array[i]);
+			menu.setState(i == 0);
+			menu.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent ae) {
+					JInternalFrame frame = ((ChildMenuItem)ae.getSource()).getFrame();
+					frame.moveToFront();
+					try {
+						frame.setSelected(true);
+					}
+					catch (PropertyVetoException e) {
+						e.printStackTrace();
+					}
+				}
+			});
+			menu.setIcon(array[i].getFrameIcon());
+			add(menu);
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 7:</b> &nbsp; 2 fragments, nominal size 13 lines, similarity 80%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag420')" href="javascript:;">
+JHotDraw/contrib/DesktopEventService.java: 130-141
+</a>
+<div class="mid" id="frag420" style="display:none"><pre>
+	public DrawingView[] getDrawingViews(Component[] comps) {
+		List al = CollectionsFactory.current().createList();
+		for (int x = 0; x &lt; comps.length; x++) {
+			DrawingView dv = Helper.getDrawingView(comps[x]);
+			if (dv != null) {
+				al.add(dv);
+			}
+		}
+		DrawingView[] dvs = new DrawingView[al.size()];
+		al.toArray(dvs);
+		return dvs;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag977')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 277-289
+</a>
+<div class="mid" id="frag977" style="display:none"><pre>
+	public DrawingView[] getAllFromDesktop(int location){
+		Component[] comps = getComponents();
+		java.util.ArrayList al = new java.util.ArrayList();
+		for (int x=0; x&lt;comps.length; x++) {
+			DrawingView dv = Helper.getDrawingView(comps[x]);
+			if (dv != null) {
+				al.add(dv);
+			}
+		}
+		DrawingView[] dvs = new DrawingView[al.size()];
+		al.toArray(dvs);
+		return dvs;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 8:</b> &nbsp; 2 fragments, nominal size 10 lines, similarity 71%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag497')" href="javascript:;">
+JHotDraw/contrib/dnd/DNDHelper.java: 344-355
+</a>
+<div class="mid" id="frag497" style="display:none"><pre>
+		else if (dtde.isDataFlavorSupported(DataFlavor.stringFlavor)) {
+			//System.out.println("String flavor dropped.");
+			dtde.acceptDrop(dtde.getDropAction());
+			Object o = ProcessReceivedData(DataFlavor.stringFlavor, dtde.getTransferable());
+			if (o != null) {
+				//System.out.println("Received string flavored data.");
+				dtde.getDropTargetContext().dropComplete(true);
+			}
+			else {
+				dtde.getDropTargetContext().dropComplete(false);
+			}
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag500')" href="javascript:;">
+JHotDraw/contrib/dnd/DNDHelper.java: 356-368
+</a>
+<div class="mid" id="frag500" style="display:none"><pre>
+		else if (dtde.isDataFlavorSupported(ASCIIFlavor) == true) {
+			//System.out.println("ASCII Flavor dropped.");
+			dtde.acceptDrop(DnDConstants.ACTION_COPY);
+			Object o = ProcessReceivedData(ASCIIFlavor, dtde.getTransferable());
+			if (o!= null) {
+				//System.out.println("Received ASCII Flavored data.");
+				dtde.getDropTargetContext().dropComplete(true);
+				//System.out.println(o);
+			}
+			else {
+				dtde.getDropTargetContext().dropComplete(false);
+			}
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 9:</b> &nbsp; 2 fragments, nominal size 15 lines, similarity 83%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag859')" href="javascript:;">
+JHotDraw/contrib/html/ResourceContentProducer.java: 62-79
+</a>
+<div class="mid" id="frag859" style="display:none"><pre>
+	public Object getContent(ContentProducerContext context, String ctxAttrName, Object ctxAttrValue) {
+		try {
+			// if we have our own resource then use it
+			// otherwise use the one supplied
+			String resourceName = (fResourceName != null) ? fResourceName : (String)ctxAttrValue;
+
+			InputStream reader = this.getClass().getResourceAsStream(resourceName);
+			int available = reader.available();
+			byte contents[] = new byte[available];
+			reader.read(contents, 0, available);
+			reader.close();
+			return new String(contents);
+		}
+		catch (Exception ex) {
+			ex.printStackTrace();
+			return ex.toString();
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag902')" href="javascript:;">
+JHotDraw/contrib/html/URLContentProducer.java: 66-83
+</a>
+<div class="mid" id="frag902" style="display:none"><pre>
+	public Object getContent(ContentProducerContext context, String ctxAttrName, Object ctxAttrValue) {
+		try {
+			// if we have our own URL then use it
+			// otherwise use the one supplied
+			URL url = (fURL != null) ? new URL(fURL.toExternalForm()) : new URL(((URL)ctxAttrValue).toExternalForm());
+
+			InputStream reader = url.openStream();
+			int available = reader.available();
+			byte contents[] = new byte[available];
+			reader.read(contents, 0, available);
+			reader.close();
+			return new String(contents);
+		}
+		catch (Exception ex) {
+			ex.printStackTrace();
+			return ex.toString();
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 10:</b> &nbsp; 2 fragments, nominal size 17 lines, similarity 80%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag910')" href="javascript:;">
+JHotDraw/contrib/JPanelDesktop.java: 35-51
+</a>
+<div class="mid" id="frag910" style="display:none"><pre>
+	protected Component createContents(DrawingView dv) {
+		JScrollPane sp = new JScrollPane((Component)dv);
+		sp.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		sp.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+		sp.setAlignmentX(LEFT_ALIGNMENT);
+		String applicationTitle;
+		if (dv.drawing().getTitle() == null) {
+			applicationTitle = getDrawApplication().getApplicationName()
+					+ " - " + getDrawApplication().getDefaultDrawingTitle();
+		}
+		else {
+			applicationTitle = getDrawApplication().getApplicationName() + " - " + dv.drawing().getTitle();
+		}
+		// should be setTitle but a JPanelDesktop has no own title bar
+		sp.setName(applicationTitle);
+		return sp;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag958')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 173-191
+</a>
+<div class="mid" id="frag958" style="display:none"><pre>
+	protected Component createContents(DrawingView dv) {
+		JScrollPane sp = new JScrollPane((Component) dv);
+		sp.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		sp.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+		sp.setAlignmentX(LEFT_ALIGNMENT);
+
+		String applicationTitle;
+		if (dv.drawing().getTitle() == null) {
+			applicationTitle = getDrawApplication().getApplicationName() + " - " + getDrawApplication().getDefaultDrawingTitle();
+		}
+		else {
+			applicationTitle = getDrawApplication().getApplicationName() + " - " + dv.drawing().getTitle();
+		}
+		JInternalFrame internalFrame = new JInternalFrame(applicationTitle, true, true, true, true);
+		internalFrame.setName(applicationTitle);
+		internalFrame.getContentPane().add(sp);
+		internalFrame.setSize(200,200);
+		return internalFrame;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 11:</b> &nbsp; 7 fragments, nominal size 11 lines, similarity 75%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag984')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 333-344
+</a>
+<div class="mid" id="frag984" style="display:none"><pre>
+		for (int i = allFrames.length - 1; i &gt;= 0; i--) {
+			try {
+				allFrames[i].setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[i].setBounds(x, y, frameWidth, frameHeight);
+			x = x + FRAME_OFFSET;
+			y = y + FRAME_OFFSET;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1001')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 437-448
+</a>
+<div class="mid" id="frag1001" style="display:none"><pre>
+			for (int vertCnt = 0; vertCnt &lt; vertFrames; vertCnt++) {
+				try {
+					((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+				}
+				catch (PropertyVetoException e) {
+					e.printStackTrace();
+				}
+
+				allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+				frameIdx++;
+				y = y + frameHeight;
+			}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1010')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 497-508
+</a>
+<div class="mid" id="frag1010" style="display:none"><pre>
+			for (int horCnt = 0; horCnt &lt; horFrames; horCnt++) {
+				try {
+					((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+				}
+				catch (PropertyVetoException e) {
+					e.printStackTrace();
+				}
+
+				allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+				frameIdx++;
+				x = x + frameWidth;
+			}
+</pre></div>
+</td>
+</tr><tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1004')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 457-467
+</a>
+<div class="mid" id="frag1004" style="display:none"><pre>
+		{
+			try {
+				((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+			y = y + frameHeight;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1013')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 516-526
+</a>
+<div class="mid" id="frag1013" style="display:none"><pre>
+		for (; frameIdx &lt; allFrames.length; frameIdx++) {
+			try {
+				((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+			x = x + frameWidth;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag990')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 371-381
+</a>
+<div class="mid" id="frag990" style="display:none"><pre>
+		for (int i = 0; i &lt; allFrames.length; i++) {
+			try {
+				((JInternalFrame)allFrames[i]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[i].setBounds(0, y, getBounds().width,frameHeight);
+			y = y + frameHeight;
+		}
+</pre></div>
+</td>
+</tr><tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag995')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 397-407
+</a>
+<div class="mid" id="frag995" style="display:none"><pre>
+		for (int i = 0; i &lt; allFrames.length; i++) {
+			try {
+				((JInternalFrame)allFrames[i]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[i].setBounds(x, 0, frameWidth, getBounds().height);
+			x = x + frameWidth;
+		}
+</pre></div>
+</td>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 12:</b> &nbsp; 2 fragments, nominal size 20 lines, similarity 93%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag988')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 359-384
+</a>
+<div class="mid" id="frag988" style="display:none"><pre>
+	public void tileFramesHorizontally() {
+		Component[] allFrames = getAllFrames();
+
+		// do nothing if no frames to work with
+		if (allFrames.length == 0) {
+			return;
+		}
+
+		manager.setNormalSize();
+
+		int frameHeight = getBounds().height/allFrames.length;
+		int y = 0;
+		for (int i = 0; i &lt; allFrames.length; i++) {
+			try {
+				((JInternalFrame)allFrames[i]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[i].setBounds(0, y, getBounds().width,frameHeight);
+			y = y + frameHeight;
+		}
+
+		checkDesktopSize();
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag993')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 386-410
+</a>
+<div class="mid" id="frag993" style="display:none"><pre>
+	public void tileFramesVertically() {
+		Component[] allFrames = getAllFrames();
+
+		// do nothing if no frames to work with
+		if (allFrames.length == 0) {
+			return;
+		}
+		manager.setNormalSize();
+
+		int frameWidth = getBounds().width/allFrames.length;
+		int x = 0;
+		for (int i = 0; i &lt; allFrames.length; i++) {
+			try {
+				((JInternalFrame)allFrames[i]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[i].setBounds(x, 0, frameWidth, getBounds().height);
+			x = x + frameWidth;
+		}
+
+		checkDesktopSize();
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 13:</b> &nbsp; 2 fragments, nominal size 42 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag998')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 417-470
+</a>
+<div class="mid" id="frag998" style="display:none"><pre>
+	public void arrangeFramesVertically() {
+		Component[] allFrames = getAllFrames();
+		// do nothing if no frames to work with
+		if (allFrames.length == 0) {
+			return;
+		}
+
+		manager.setNormalSize();
+
+		int vertFrames = (int)Math.floor(Math.sqrt(allFrames.length));
+		int horFrames = (int)Math.ceil(Math.sqrt(allFrames.length));
+
+		// first arrange the windows that have equal size
+		int frameWidth = getBounds().width / horFrames;
+		int frameHeight = getBounds().height / vertFrames;
+		int x = 0;
+		int y = 0;
+		int frameIdx = 0;
+		for (int horCnt = 0; horCnt &lt; horFrames-1; horCnt++) {
+			y = 0;
+			for (int vertCnt = 0; vertCnt &lt; vertFrames; vertCnt++) {
+				try {
+					((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+				}
+				catch (PropertyVetoException e) {
+					e.printStackTrace();
+				}
+
+				allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+				frameIdx++;
+				y = y + frameHeight;
+			}
+			x = x + frameWidth;
+		}
+
+		// the rest of the frames are tiled down on the last column with equal
+		// height
+		frameHeight = getBounds().height / (allFrames.length - frameIdx);
+		y = 0;
+		for (; frameIdx &lt; allFrames.length; frameIdx++)
+		{
+			try {
+				((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+			y = y + frameHeight;
+		}
+
+		checkDesktopSize();
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1007')" href="javascript:;">
+JHotDraw/contrib/MDIDesktopPane.java: 477-529
+</a>
+<div class="mid" id="frag1007" style="display:none"><pre>
+	public void arrangeFramesHorizontally() {
+		Component[] allFrames = getAllFrames();
+		// do nothing if no frames to work with
+		if (allFrames.length == 0) {
+			return;
+		}
+
+		manager.setNormalSize();
+
+		int vertFrames = (int)Math.ceil(Math.sqrt(allFrames.length));
+		int horFrames = (int)Math.floor(Math.sqrt(allFrames.length));
+
+		// first arrange the windows that have equal size
+		int frameWidth = getBounds().width / horFrames;
+		int frameHeight = getBounds().height / vertFrames;
+		int x = 0;
+		int y = 0;
+		int frameIdx = 0;
+		for (int vertCnt = 0; vertCnt &lt; vertFrames-1; vertCnt++) {
+			x = 0;
+			for (int horCnt = 0; horCnt &lt; horFrames; horCnt++) {
+				try {
+					((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+				}
+				catch (PropertyVetoException e) {
+					e.printStackTrace();
+				}
+
+				allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+				frameIdx++;
+				x = x + frameWidth;
+			}
+			y = y + frameHeight;
+		}
+
+		// the rest of the frames are tiled down on the last column with equal
+		// height
+		frameWidth = getBounds().width / (allFrames.length - frameIdx);
+		x = 0;
+		for (; frameIdx &lt; allFrames.length; frameIdx++) {
+			try {
+				((JInternalFrame)allFrames[frameIdx]).setMaximum(false);
+			}
+			catch (PropertyVetoException e) {
+				e.printStackTrace();
+			}
+
+			allFrames[frameIdx].setBounds(x, y, frameWidth, frameHeight);
+			x = x + frameWidth;
+		}
+
+		checkDesktopSize();
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 14:</b> &nbsp; 3 fragments, nominal size 12 lines, similarity 70%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1162')" href="javascript:;">
+JHotDraw/contrib/PolygonFigure.java: 429-447
+</a>
+<div class="mid" id="frag1162" style="display:none"><pre>
+		for (int i = 0; i &lt; poly.npoints; ++i) {
+			int nxt = (i + 1) % poly.npoints;
+			Point chop = Geom.intersect(poly.xpoints[i],
+										 poly.ypoints[i],
+										 poly.xpoints[nxt],
+										 poly.ypoints[nxt],
+										 p.x,
+										 p.y,
+										 ctr.x,
+										 ctr.y);
+			if (chop != null) {
+				long cl = Geom.length2(chop.x, chop.y, p.x, p.y);
+				if (cl &lt; len) {
+					len = cl;
+					cx = chop.x;
+					cy = chop.y;
+				}
+			}
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2037')" href="javascript:;">
+JHotDraw/figures/PolyLineConnector.java: 55-74
+</a>
+<div class="mid" id="frag2037" style="display:none"><pre>
+		for (int i = 0; i &lt; p.pointCount()-1; i++) {
+			Point p1 = p.pointAt(i);
+			Point p2 = p.pointAt(i+1);
+			Point chop = Geom.intersect(p1.x,
+								 p1.y,
+								 p2.x,
+								 p2.y,
+								 from.x,
+								 from.y,
+								 ctr.x,
+								 ctr.y);
+			if (chop != null) {
+				long cl = Geom.length2(chop.x, chop.y, from.x, from.y);
+				if (cl &lt; len) {
+					len = cl;
+					cx = chop.x;
+					cy = chop.y;
+				}
+			}
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2040')" href="javascript:;">
+JHotDraw/figures/PolyLineConnector.java: 77-87
+</a>
+<div class="mid" id="frag2040" style="display:none"><pre>
+		{ // try anyway
+			for (int i = 0; i &lt; p.pointCount(); i++) {
+				Point pp = p.pointAt(i);
+				long l = Geom.length2(pp.x, pp.y, from.x, from.y);
+				if (l &lt; len) {
+					len = l;
+					cx = pp.x;
+					cy = pp.y;
+				}
+			}
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 15:</b> &nbsp; 6 fragments, nominal size 12 lines, similarity 70%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1177')" href="javascript:;">
+JHotDraw/contrib/PolygonHandle.java: 83-96
+</a>
+<div class="mid" id="frag1177" style="display:none"><pre>
+		protected boolean movePointToOldLocation() {
+			FigureEnumeration fe = getAffectedFigures();
+			if (!fe.hasNextFigure()) {
+				return false;
+			}
+
+			PolygonFigure figure = (PolygonFigure)fe.nextFigure();
+			Point backupPoint = figure.pointAt(getPointIndex());
+			figure.setPointAt(getOldPoint(), getPointIndex());
+			figure.smoothPoints();
+			setOldPoint(backupPoint);
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1198')" href="javascript:;">
+JHotDraw/contrib/PolygonScaleHandle.java: 164-176
+</a>
+<div class="mid" id="frag1198" style="display:none"><pre>
+		protected boolean resetPolygon() {
+			FigureEnumeration fe = getAffectedFigures();
+			if (!fe.hasNextFigure()) {
+				return false;
+			}
+			PolygonFigure figure = (PolygonFigure)fe.nextFigure();
+			Polygon backupPolygon = figure.getPolygon();
+			figure.willChange();
+			figure.setInternalPolygon(getPolygon());
+			figure.changed();
+			setPolygon(backupPolygon);
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2146')" href="javascript:;">
+JHotDraw/figures/RadiusHandle.java: 111-121
+</a>
+<div class="mid" id="frag2146" style="display:none"><pre>
+		protected boolean resetRadius() {
+			FigureEnumeration fe = getAffectedFigures();
+			if (!fe.hasNextFigure()) {
+				return false;
+			}
+			RoundRectangleFigure currentFigure = (RoundRectangleFigure)fe.nextFigure();
+			Point figureRadius = currentFigure.getArc();
+			currentFigure.setArc(getOldRadius().x, getOldRadius().y);
+			setOldRadius(figureRadius);
+			return true;
+		}
+</pre></div>
+</td>
+</tr><tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2124')" href="javascript:;">
+JHotDraw/figures/PolyLineHandle.java: 97-108
+</a>
+<div class="mid" id="frag2124" style="display:none"><pre>
+		protected boolean movePointToOldLocation() {
+			FigureEnumeration fe = getAffectedFigures();
+			if (!fe.hasNextFigure()) {
+				return false;
+			}
+
+			PolyLineFigure figure = (PolyLineFigure)fe.nextFigure();
+			Point backupPoint = figure.pointAt(getPointIndex());
+			figure.setPointAt(getOldPoint(), getPointIndex());
+			setOldPoint(backupPoint);
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1480')" href="javascript:;">
+JHotDraw/contrib/TriangleRotationHandle.java: 143-155
+</a>
+<div class="mid" id="frag1480" style="display:none"><pre>
+		protected boolean resetRotationAngle() {
+			FigureEnumeration fe = getAffectedFigures();
+			if (!fe.hasNextFigure()) {
+				return false;
+			}
+			TriangleFigure figure = (TriangleFigure)fe.nextFigure();
+			double backupAngle = figure.getRotationAngle();
+			figure.willChange();
+			figure.rotate(getRotationAngle());
+			figure.changed();
+			setRotationAngle(backupAngle);
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2825')" href="javascript:;">
+JHotDraw/standard/BoxHandleKit.java: 141-152
+</a>
+<div class="mid" id="frag2825" style="display:none"><pre>
+		private boolean resetDisplayBox() {
+			FigureEnumeration fe = getAffectedFigures();
+			if (!fe.hasNextFigure()) {
+				return false;
+			}
+			Figure currentFigure = fe.nextFigure();
+
+			Rectangle figureDisplayBox = currentFigure.displayBox();
+			currentFigure.displayBox(getOldDisplayBox());
+			setOldDisplayBox(figureDisplayBox);
+			return true;
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 16:</b> &nbsp; 2 fragments, nominal size 16 lines, similarity 83%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1187')" href="javascript:;">
+JHotDraw/contrib/PolygonScaleHandle.java: 87-109
+</a>
+<div class="mid" id="frag1187" style="display:none"><pre>
+	Point getOrigin() {
+		// find a nice place to put handle
+		// Need to pick a place that will not overlap with point handle
+		// and is internal to polygon
+	
+		// Try for one HANDLESIZE step away from outermost toward center
+	
+		Point outer = ((PolygonFigure)(owner())).outermostPoint();
+		Point ctr = ((PolygonFigure)(owner())).center();
+		double len = Geom.length(outer.x, outer.y, ctr.x, ctr.y);
+		if (len == 0) { // best we can do?
+			return new Point(outer.x - HANDLESIZE/2, outer.y + HANDLESIZE/2);
+		}
+	
+		double u = HANDLESIZE / len;
+		if (u &gt; 1.0) { // best we can do?
+			return new Point((outer.x * 3 + ctr.x)/4, (outer.y * 3 + ctr.y)/4);
+		}
+		else {
+			return new Point((int)(outer.x * (1.0 - u) + ctr.x * u),
+			(int)(outer.y * (1.0 - u) + ctr.y * u));
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1469')" href="javascript:;">
+JHotDraw/contrib/TriangleRotationHandle.java: 79-98
+</a>
+<div class="mid" id="frag1469" style="display:none"><pre>
+	Point getOrigin() {
+		// find a nice place to put handle
+		// almost same code as PolygonScaleHandle
+		Polygon p = ((TriangleFigure)(owner())).getPolygon();
+		Point first = new Point(p.xpoints[0], p.ypoints[0]);
+		Point ctr = owner().center();
+		double len = Geom.length(first.x, first.y, ctr.x, ctr.y);
+		if (len == 0) { // best we can do?
+			return new Point(first.x - HANDLESIZE/2, first.y + HANDLESIZE/2);
+		}
+
+		double u = HANDLESIZE / len;
+		if (u &gt; 1.0) { // best we can do?
+			return new Point((first.x * 3 + ctr.x)/4, (first.y * 3 + ctr.y)/4);
+		}
+		else {
+			return new Point((int)(first.x * (1.0 - u) + ctr.x * u),
+							(int)(first.y * (1.0 - u) + ctr.y * u));
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 17:</b> &nbsp; 2 fragments, nominal size 12 lines, similarity 88%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1207')" href="javascript:;">
+JHotDraw/contrib/PolygonTool.java: 61-73
+</a>
+<div class="mid" id="frag1207" style="display:none"><pre>
+	private void addPoint(int x, int y) {
+		if (fPolygon == null) {
+			fPolygon = new PolygonFigure(x, y);
+			setAddedFigure(view().add(fPolygon));
+			fPolygon.addPoint(x, y);
+		}
+		else if (fLastX != x || fLastY != y) {
+			fPolygon.addPoint(x, y);
+		}
+
+		fLastX = x;
+		fLastY = y;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2179')" href="javascript:;">
+JHotDraw/figures/ScribbleTool.java: 57-68
+</a>
+<div class="mid" id="frag2179" style="display:none"><pre>
+	private void point(int x, int y) {
+		if (fScribble == null) {
+			fScribble = new PolyLineFigure(x, y);
+			setAddedFigure(view().add(fScribble));
+		}
+		else if (fLastX != x || fLastY != y) {
+			fScribble.addPoint(x, y);
+		}
+
+		fLastX = x;
+		fLastY = y;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 18:</b> &nbsp; 2 fragments, nominal size 27 lines, similarity 71%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1359')" href="javascript:;">
+JHotDraw/contrib/TextAreaFigure.java: 652-684
+</a>
+<div class="mid" id="frag1359" style="display:none"><pre>
+	public void setAttribute(String name, Object value) {
+		// we need to create a new font if one of the font attributes
+		Font font = getFont();
+		if (name.equals("FontSize")) {
+			Integer s = (Integer)value;
+			setFont(new Font(font.getName(), font.getStyle(), s.intValue()));
+			// store the attribute
+			super.setAttribute(name, value);
+		}
+		else if (name.equals("FontStyle")) {
+			Integer s = (Integer)value;
+			int style = font.getStyle();
+			if (s.intValue() == Font.PLAIN) {
+				style = font.PLAIN;
+			}
+			else {
+				style = style ^ s.intValue();
+			}
+			setFont(new Font(font.getName(), style, font.getSize()));
+			// store the attribute
+			super.setAttribute(name, new Integer(style));
+		}
+		else if (name.equals("FontName")) {
+			String n = (String)value;
+			setFont(new Font(n, font.getStyle(), font.getSize()));
+			// store the attribute
+			super.setAttribute(name, value);
+		}
+		else {
+			// store the attribute
+			super.setAttribute(name, value);
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2225')" href="javascript:;">
+JHotDraw/figures/TextFigure.java: 188-212
+</a>
+<div class="mid" id="frag2225" style="display:none"><pre>
+	public void setAttribute(FigureAttributeConstant attributeConstant, Object value) {
+		Font font = getFont();
+		if (attributeConstant.equals(FigureAttributeConstant.FONT_SIZE)) {
+			Integer s = (Integer)value;
+			setFont(new Font(font.getName(), font.getStyle(), s.intValue()) );
+		}
+		else if (attributeConstant.equals(FigureAttributeConstant.FONT_STYLE)) {
+			Integer s = (Integer)value;
+			int style = font.getStyle();
+			if (s.intValue() == Font.PLAIN) {
+				style = font.PLAIN;
+			}
+			else {
+				style = style ^ s.intValue();
+			}
+			setFont(new Font(font.getName(), style, font.getSize()) );
+		}
+		else if (attributeConstant.equals(FigureAttributeConstant.FONT_NAME)) {
+			String n = (String)value;
+			setFont(new Font(n, font.getStyle(), font.getSize()) );
+		}
+		else {
+			super.setAttribute(attributeConstant, value);
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 19:</b> &nbsp; 2 fragments, nominal size 23 lines, similarity 93%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1426')" href="javascript:;">
+JHotDraw/contrib/TextAreaTool.java: 322-348
+</a>
+<div class="mid" id="frag1426" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			getDrawingView().clearSelection();
+
+			if (!isValidText(getOriginalText())) {
+				FigureEnumeration fe = getAffectedFigures();
+				while (fe.hasNextFigure()) {
+					getDrawingView().drawing().orphan(fe.nextFigure());
+				}
+			}
+			// add text figure if it has been removed (no backup text)
+			else if (!isValidText(getBackupText())) {
+				FigureEnumeration fe = getAffectedFigures();
+				while (fe.hasNextFigure()) {
+					getDrawingView().add(fe.nextFigure());
+				}
+				setText(getOriginalText());
+			}
+			else {
+				setText(getOriginalText());
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1433')" href="javascript:;">
+JHotDraw/contrib/TextAreaTool.java: 359-386
+</a>
+<div class="mid" id="frag1433" style="display:none"><pre>
+		public boolean redo() {
+			if (!super.redo()) {
+				return false;
+			}
+
+			getDrawingView().clearSelection();
+
+			// the text figure did exist but was remove
+			if (!isValidText(getBackupText())) {
+				FigureEnumeration fe = getAffectedFigures();
+				while (fe.hasNextFigure()) {
+					getDrawingView().drawing().orphan(fe.nextFigure());
+				}
+			}
+			// the text figure didn't exist before
+			else if (!isValidText(getOriginalText())) {
+				FigureEnumeration fe = getAffectedFigures();
+				while (fe.hasNextFigure()) {
+					getDrawingView().drawing().add(fe.nextFigure());
+					setText(getBackupText());
+				}
+			}
+			else {
+				setText(getBackupText());
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 20:</b> &nbsp; 4 fragments, nominal size 21 lines, similarity 71%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1600')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 171-195
+</a>
+<div class="mid" id="frag1600" style="display:none"><pre>
+	public void zoom(float scale) {
+		if (hasZoomSupport()) {
+			JViewport viewport = (JViewport) getParent();
+			Dimension viewportSize = viewport.getSize();
+			Dimension userSize = getUserSize();
+			this.scale = scale;
+			Point viewOrg = viewport.getViewPosition();
+			viewOrg.x = viewOrg.x + (viewportSize.width / 2);
+			viewOrg.y = viewOrg.y + (viewportSize.height / 2);
+			int xScreen = (int) (viewOrg.x * scale);
+			int yScreen = (int) (viewOrg.y * scale);
+			int xOrigin = xScreen - viewportSize.width / 2;
+			int yOrigin = yScreen - viewportSize.height / 2;
+			if (xOrigin &lt; 0) xOrigin = 0;
+			if (yOrigin &lt; 0) yOrigin = 0;
+			setUserSize(userSize);
+			revalidate();
+			viewport.setViewPosition(new Point(xOrigin, yOrigin));
+			forceRedraw();
+		}
+		else {
+			throw new RuntimeException
+					("zooming only works if this view is contained in a ScrollPane");
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1606')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 230-251
+</a>
+<div class="mid" id="frag1606" style="display:none"><pre>
+	public void zoomIn(int x, int y) {
+		if (hasZoomSupport()) {
+			JViewport viewport = (JViewport) getParent();
+			Dimension viewportSize = viewport.getSize();
+			Dimension userSize = getUserSize();
+			this.scale = getScale() * getZoomSpeed();
+			int xScreen = (int) (x * getScale());
+			int yScreen = (int) (y * getScale());
+			int xOrigin = xScreen - viewportSize.width / 2;
+			int yOrigin = yScreen - viewportSize.height / 2;
+			if (xOrigin &lt; 0) xOrigin = 0;
+			if (yOrigin &lt; 0) yOrigin = 0;
+			setUserSize(userSize);
+			revalidate();
+			viewport.setViewPosition(new Point(xOrigin, yOrigin));
+			forceRedraw();
+		}
+		else {
+			throw new RuntimeException
+					("zooming only works if this view is contained in a ScrollPane");
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1603')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 201-223
+</a>
+<div class="mid" id="frag1603" style="display:none"><pre>
+	public void zoomOut(int x, int y) {
+		if (hasZoomSupport()) {
+			Dimension viewportSize = getViewportSize();
+			// "de"-scale with old scale
+			Dimension userSize = getUserSize();
+			this.scale = getScale() / getZoomSpeed();
+			int xScreen = (int) (x * getScale());
+			int yScreen = (int) (y * getScale());
+			int xOrigin = xScreen - viewportSize.width / 2;
+			int yOrigin = yScreen - viewportSize.height / 2;
+			if (xOrigin &lt; 0) xOrigin = 0;
+			if (yOrigin &lt; 0) yOrigin = 0;
+			// re-scale with new scale
+			setUserSize(userSize);
+			revalidate();
+			setViewPosition(new Point(xOrigin, yOrigin));
+			forceRedraw();
+		}
+		else {
+			throw new RuntimeException
+					("zooming only works if this view is contained in a ScrollPane");
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1609')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 257-276
+</a>
+<div class="mid" id="frag1609" style="display:none"><pre>
+	public void deZoom(int x, int y) {
+		if (hasZoomSupport()) {
+			Dimension viewportSize = getViewportSize();
+			Dimension userSize = getUserSize();
+			int xOrigin = x - viewportSize.width / 2;
+			int yOrigin = y - viewportSize.height / 2;
+			if (xOrigin &lt; 0) xOrigin = 0;
+			if (yOrigin &lt; 0) yOrigin = 0;
+			this.scale = 1.0;
+			setUserSize(userSize);
+			revalidate();
+			setViewPosition(new Point((int) (xOrigin),
+					(int) (yOrigin)));
+			forceRedraw();
+		}
+		else {
+			throw new RuntimeException
+					("zooming only works if this view is contained in a ScrollPane");
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 21:</b> &nbsp; 2 fragments, nominal size 11 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1629')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 385-396
+</a>
+<div class="mid" id="frag1629" style="display:none"><pre>
+	public void drawingInvalidated(DrawingChangeEvent e) {
+		Rectangle r = e.getInvalidatedRectangle();
+		if (getDamage() == null) {
+			setDamage(r);
+		}
+		else {
+			Rectangle damagedArea = getDamage();
+			damagedArea.add(r);
+			// the returned rectange may be a clone so we better set it again
+			setDamage(damagedArea);
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3698')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 638-650
+</a>
+<div class="mid" id="frag3698" style="display:none"><pre>
+	public void drawingInvalidated(DrawingChangeEvent e) {
+		Rectangle r = e.getInvalidatedRectangle();
+		if (getDamage() == null) {
+			setDamage(r);
+		}
+		else {
+			// don't manipulate rectangle returned by getDamage() directly
+			// because it could be a cloned rectangle.
+			Rectangle damagedR = getDamage();
+			damagedR.add(r);
+			setDamage(damagedR);
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 22:</b> &nbsp; 2 fragments, nominal size 11 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1633')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 414-423
+</a>
+<div class="mid" id="frag1633" style="display:none"><pre>
+	protected MouseListener createMouseListener() {
+		return new StandardDrawingView.DrawingViewMouseListener() {
+			public void mousePressed(MouseEvent e) {
+				super.mousePressed(createScaledEvent(e));
+			}
+			public void mouseReleased(MouseEvent e) {
+				super.mouseReleased(createScaledEvent(e));
+			}
+		};
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1636')" href="javascript:;">
+JHotDraw/contrib/zoom/ZoomDrawingView.java: 425-434
+</a>
+<div class="mid" id="frag1636" style="display:none"><pre>
+	protected MouseMotionListener createMouseMotionListener() {
+		return new StandardDrawingView.DrawingViewMouseMotionListener() {
+			public void mouseDragged(MouseEvent e) {
+				super.mouseDragged(createScaledEvent(e));
+			}
+			public void mouseMoved(MouseEvent e) {
+				super.mouseMoved(createScaledEvent(e));
+			}
+		};
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 23:</b> &nbsp; 2 fragments, nominal size 18 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1772')" href="javascript:;">
+JHotDraw/figures/ConnectedTextTool.java: 102-124
+</a>
+<div class="mid" id="frag1772" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure currentFigure = fe.nextFigure();
+
+				if (currentFigure.getTextHolder() != null) {
+					// the text figure didn't exist before
+					if (!isValidText(getOriginalText())) {
+						currentFigure.getTextHolder().disconnect(getConnectedFigure());
+					}
+					// the text figure did exist but was remove
+					else if (!isValidText(getBackupText())) {
+						currentFigure.getTextHolder().connect(getConnectedFigure());
+					}
+				}
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1778')" href="javascript:;">
+JHotDraw/figures/ConnectedTextTool.java: 130-151
+</a>
+<div class="mid" id="frag1778" style="display:none"><pre>
+		public boolean redo() {
+			if (!super.redo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure currentFigure = fe.nextFigure();
+				if (currentFigure.getTextHolder() != null) {
+					// the text figure did exist but was remove
+					if (!isValidText(getBackupText())) {
+						currentFigure.getTextHolder().disconnect(getConnectedFigure());
+					}
+					// the text figure didn't exist before
+					else if (!isValidText(getOriginalText())) {
+						currentFigure.getTextHolder().connect(getConnectedFigure());
+					}
+				}
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 24:</b> &nbsp; 5 fragments, nominal size 13 lines, similarity 70%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1787')" href="javascript:;">
+JHotDraw/figures/ConnectedTextTool.java: 173-187
+</a>
+<div class="mid" id="frag1787" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure currentFigure = fe.nextFigure();
+				if (currentFigure.getTextHolder() != null) {
+					currentFigure.getTextHolder().connect(getConnectedFigure().getDecoratedFigure());
+				}
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2860')" href="javascript:;">
+JHotDraw/standard/ChangeAttributeCommand.java: 79-93
+</a>
+<div class="mid" id="frag2860" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure f = fe.nextFigure();
+				if (getOriginalValue(f) != null) {
+					f.setAttribute(getAttribute(), getOriginalValue(f));
+				}
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3566')" href="javascript:;">
+JHotDraw/standard/SendToBackCommand.java: 64-77
+</a>
+<div class="mid" id="frag3566" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure currentFigure = fe.nextFigure();
+				int currentFigureLayer = getOriginalLayer(currentFigure);
+				getDrawingView().drawing().sendToLayer(currentFigure, currentFigureLayer);
+			}
+			
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2792')" href="javascript:;">
+JHotDraw/standard/AlignCommand.java: 161-177
+</a>
+<div class="mid" id="frag2792" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure f = fe.nextFigure();
+				Point originalPoint = getOriginalPoint(f);
+				Point currentPoint = f.displayBox().getLocation();
+				// substract current lcoation to get to 0,0 and then move to original location
+				f.moveBy(-currentPoint.x + originalPoint.x,
+						 -currentPoint.y + originalPoint.y);
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1791')" href="javascript:;">
+JHotDraw/figures/ConnectedTextTool.java: 189-203
+</a>
+<div class="mid" id="frag1791" style="display:none"><pre>
+		public boolean redo() {
+			if (!super.redo()) {
+				return false;
+			}
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				Figure currentFigure = fe.nextFigure();
+				if (currentFigure.getTextHolder() != null) {
+					currentFigure.getTextHolder().disconnect(getConnectedFigure().getDecoratedFigure());
+				}
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 25:</b> &nbsp; 2 fragments, nominal size 21 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1818')" href="javascript:;">
+JHotDraw/figures/ElbowHandle.java: 86-109
+</a>
+<div class="mid" id="frag1818" style="display:none"><pre>
+	private int constrainX(int x) {
+		LineConnection line = ownerConnection();
+		Figure startFigure = line.getStartConnector().owner();
+		Figure endFigure = line.getEndConnector().owner();
+		Rectangle start = startFigure.displayBox();
+		Rectangle end = endFigure.displayBox();
+		Insets i1 = startFigure.connectionInsets();
+		Insets i2 = endFigure.connectionInsets();
+
+		int r1x, r1width, r2x, r2width;
+		r1x = start.x + i1.left;
+		r1width = start.width - i1.left - i1.right-1;
+
+		r2x = end.x + i2.left;
+		r2width = end.width - i2.left - i2.right-1;
+
+		if (fSegment == 0) {
+			x = Geom.range(r1x, r1x + r1width, x);
+		}
+		if (fSegment == line.pointCount()-2) {
+			x = Geom.range(r2x, r2x + r2width, x);
+		}
+		return x;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1821')" href="javascript:;">
+JHotDraw/figures/ElbowHandle.java: 111-133
+</a>
+<div class="mid" id="frag1821" style="display:none"><pre>
+	private int constrainY(int y) {
+		LineConnection line = ownerConnection();
+		Figure startFigure = line.getStartConnector().owner();
+		Figure endFigure = line.getEndConnector().owner();
+		Rectangle start = startFigure.displayBox();
+		Rectangle end = endFigure.displayBox();
+		Insets i1 = startFigure.connectionInsets();
+		Insets i2 = endFigure.connectionInsets();
+
+		int r1y, r1height, r2y, r2height;
+		r1y = start.y + i1.top;
+		r1height = start.height - i1.top - i1.bottom-1;
+		r2y = end.y + i2.top;
+		r2height = end.height - i2.top - i2.bottom-1;
+
+		if (fSegment == 0) {
+			y = Geom.range(r1y, r1y + r1height, y);
+		}
+		if (fSegment == line.pointCount()-2) {
+			y = Geom.range(r2y, r2y + r2height, y);
+		}
+		return y;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 26:</b> &nbsp; 2 fragments, nominal size 10 lines, similarity 71%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1964')" href="javascript:;">
+JHotDraw/figures/LineConnection.java: 187-196
+</a>
+<div class="mid" id="frag1964" style="display:none"><pre>
+	public void startPoint(int x, int y) {
+		willChange();
+		if (fPoints.size() == 0) {
+			fPoints.add(new Point(x, y));
+		}
+		else {
+			fPoints.set(0, new Point(x, y));
+		}
+		changed();
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag1967')" href="javascript:;">
+JHotDraw/figures/LineConnection.java: 201-210
+</a>
+<div class="mid" id="frag1967" style="display:none"><pre>
+	public void endPoint(int x, int y) {
+		willChange();
+		if (fPoints.size() &lt; 2) {
+			fPoints.add(new Point(x, y));
+		}
+		else {
+			fPoints.set(fPoints.size()-1, new Point(x, y));
+		}
+		changed();
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 27:</b> &nbsp; 3 fragments, nominal size 13 lines, similarity 70%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2326')" href="javascript:;">
+JHotDraw/figures/UngroupCommand.java: 77-94
+</a>
+<div class="mid" id="frag2326" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+			getDrawingView().clearSelection();
+
+			FigureEnumeration groupFigures = getAffectedFigures();
+			while (groupFigures.hasNextFigure()) {
+				Figure groupFigure = groupFigures.nextFigure();
+				// orphan individual figures from the group
+				getDrawingView().drawing().orphanAll(groupFigure.figures());
+
+				Figure figure = getDrawingView().drawing().add(groupFigure);
+				getDrawingView().addToSelection(figure);
+			}
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3130')" href="javascript:;">
+JHotDraw/standard/ConnectionTool.java: 396-412
+</a>
+<div class="mid" id="frag3130" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			getConnection().disconnectStart();
+			getConnection().disconnectEnd();
+
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+				getDrawingView().drawing().orphan(fe.nextFigure());
+			}
+
+			getDrawingView().clearSelection();
+
+			return true;
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3438')" href="javascript:;">
+JHotDraw/standard/PasteCommand.java: 88-102
+</a>
+<div class="mid" id="frag3438" style="display:none"><pre>
+		public boolean undo() {
+			if (!super.undo()) {
+				return false;
+			}
+
+			DeleteFromDrawingVisitor deleteVisitor = new DeleteFromDrawingVisitor(getDrawingView().drawing());
+			FigureEnumeration fe = getAffectedFigures();
+			while (fe.hasNextFigure()) {
+	    		fe.nextFigure().visit(deleteVisitor);
+			}
+
+			getDrawingView().clearSelection();
+
+			return true;
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 28:</b> &nbsp; 2 fragments, nominal size 19 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2516')" href="javascript:;">
+JHotDraw/samples/nothing/NothingApp.java: 37-63
+</a>
+<div class="mid" id="frag2516" style="display:none"><pre>
+	protected void createTools(JToolBar palette) {
+		super.createTools(palette);
+
+		Tool tool = new TextTool(this, new TextFigure());
+		palette.add(createToolButton(IMAGES+"TEXT", "Text Tool", tool));
+
+		tool = new CreationTool(this, new RectangleFigure());
+		palette.add(createToolButton(IMAGES+"RECT", "Rectangle Tool", tool));
+
+		tool = new CreationTool(this, new RoundRectangleFigure());
+		palette.add(createToolButton(IMAGES+"RRECT", "Round Rectangle Tool", tool));
+
+		tool = new CreationTool(this, new EllipseFigure());
+		palette.add(createToolButton(IMAGES+"ELLIPSE", "Ellipse Tool", tool));
+
+		tool = new CreationTool(this, new LineFigure());
+		palette.add(createToolButton(IMAGES+"LINE", "Line Tool", tool));
+
+		tool = new PolygonTool(this);
+		palette.add(createToolButton(IMAGES+"POLYGON", "Polygon Tool", tool));
+
+		tool = new ConnectionTool(this, new LineConnection());
+		palette.add(createToolButton(IMAGES+"CONN", "Connection Tool", tool));
+
+		tool = new ConnectionTool(this, new ElbowConnection());
+		palette.add(createToolButton(IMAGES+"OCONN", "Elbow Connection Tool", tool));
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2518')" href="javascript:;">
+JHotDraw/samples/nothing/NothingApplet.java: 28-54
+</a>
+<div class="mid" id="frag2518" style="display:none"><pre>
+	protected void createTools(JPanel palette) {
+		super.createTools(palette);
+
+		Tool tool = new TextTool(this, new TextFigure());
+		palette.add(createToolButton(IMAGES + "TEXT", "Text Tool", tool));
+
+		tool = new CreationTool(this, new RectangleFigure());
+		palette.add(createToolButton(IMAGES + "RECT", "Rectangle Tool", tool));
+
+		tool = new CreationTool(this, new RoundRectangleFigure());
+		palette.add(createToolButton(IMAGES + "RRECT", "Round Rectangle Tool", tool));
+
+		tool = new CreationTool(this, new EllipseFigure());
+		palette.add(createToolButton(IMAGES + "ELLIPSE", "Ellipse Tool", tool));
+
+		tool = new CreationTool(this, new LineFigure());
+		palette.add(createToolButton(IMAGES + "LINE", "Line Tool", tool));
+
+		tool = new PolygonTool(this);
+		palette.add(createToolButton(IMAGES + "POLYGON", "Polygon Tool", tool));
+
+		tool = new ConnectionTool(this, new LineConnection());
+		palette.add(createToolButton(IMAGES + "CONN", "Connection Tool", tool));
+
+		tool = new ConnectionTool(this, new ElbowConnection());
+		palette.add(createToolButton(IMAGES + "OCONN", "Elbow Connection Tool", tool));
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 29:</b> &nbsp; 2 fragments, nominal size 11 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2519')" href="javascript:;">
+JHotDraw/samples/pert/PertApplet.java: 27-41
+</a>
+<div class="mid" id="frag2519" style="display:none"><pre>
+	protected void createTools(JPanel palette) {
+		super.createTools(palette);
+
+		Tool tool = new TextTool(this, new TextFigure());
+		palette.add(createToolButton(IMAGES+"TEXT", "Text Tool", tool));
+
+		tool = new PertFigureCreationTool(this);
+		palette.add(createToolButton(PERTIMAGES+"PERT", "Task Tool", tool));
+
+		tool = new ConnectionTool(this, new PertDependency());
+		palette.add(createToolButton(IMAGES+"CONN", "Dependency Tool", tool));
+
+		tool = new CreationTool(this, new LineFigure());
+		palette.add(createToolButton(IMAGES+"LINE", "Line Tool", tool));
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2521')" href="javascript:;">
+JHotDraw/samples/pert/PertApplication.java: 31-49
+</a>
+<div class="mid" id="frag2521" style="display:none"><pre>
+	protected void createTools(JToolBar palette) {
+		super.createTools(palette);
+
+		Tool tool = new TextTool(this, new TextFigure());
+		palette.add(createToolButton(IMAGES + "TEXT", "Text Tool", tool));
+
+		// the generic but slower version
+		//tool = new CreationTool(new PertFigure());
+		//palette.add(createToolButton(PERTIMAGES + "PERT", "Task Tool", tool));
+
+		tool = new PertFigureCreationTool(this);
+		palette.add(createToolButton(PERTIMAGES + "PERT", "Task Tool", tool));
+
+		tool = new ConnectionTool(this, new PertDependency());
+		palette.add(createToolButton(IMAGES + "CONN", "Dependency Tool", tool));
+
+		tool = new CreationTool(this, new LineFigure());
+		palette.add(createToolButton(IMAGES + "Line", "Line Tool", tool));
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 30:</b> &nbsp; 2 fragments, nominal size 12 lines, similarity 77%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2731')" href="javascript:;">
+JHotDraw/standard/AbstractTool.java: 212-223
+</a>
+<div class="mid" id="frag2731" style="display:none"><pre>
+	public void setUsable(boolean newIsUsable) {
+		// perform notification only if the usable state of the tool has changed
+		if (isUsable() != newIsUsable) {
+			myIsUsable = newIsUsable;
+			if (isUsable()) {
+				getEventDispatcher().fireToolUsableEvent();
+			}
+			else {
+				getEventDispatcher().fireToolUnusableEvent();
+			}
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2735')" href="javascript:;">
+JHotDraw/standard/AbstractTool.java: 225-238
+</a>
+<div class="mid" id="frag2735" style="display:none"><pre>
+	public void setEnabled(boolean newIsEnabled) {
+		// perform notification only if the usable state of the tool has changed
+		if (isEnabled() != newIsEnabled) {
+			myIsEnabled = newIsEnabled;
+			if (isEnabled()) {
+				getEventDispatcher().fireToolEnabledEvent();
+			}
+			else {
+				getEventDispatcher().fireToolDisabledEvent();
+				setUsable(false);
+				deactivate();
+			}
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 31:</b> &nbsp; 3 fragments, nominal size 10 lines, similarity 87%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2846')" href="javascript:;">
+JHotDraw/standard/BringToFrontCommand.java: 35-44
+</a>
+<div class="mid" id="frag2846" style="display:none"><pre>
+	public void execute() {
+		super.execute();
+		setUndoActivity(createUndoActivity());
+		getUndoActivity().setAffectedFigures(view().selection());
+		FigureEnumeration fe = getUndoActivity().getAffectedFigures();
+		while (fe.hasNextFigure()) {
+			view().drawing().bringToFront(fe.nextFigure());
+		}
+		view().checkDamage();
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2855')" href="javascript:;">
+JHotDraw/standard/ChangeAttributeCommand.java: 43-52
+</a>
+<div class="mid" id="frag2855" style="display:none"><pre>
+	public void execute() {
+		super.execute();
+		setUndoActivity(createUndoActivity());
+		getUndoActivity().setAffectedFigures(view().selection());
+		FigureEnumeration fe = getUndoActivity().getAffectedFigures();
+		while (fe.hasNextFigure()) {
+			fe.nextFigure().setAttribute(fAttribute, fValue);
+		}
+		view().checkDamage();
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3561')" href="javascript:;">
+JHotDraw/standard/SendToBackCommand.java: 35-44
+</a>
+<div class="mid" id="frag3561" style="display:none"><pre>
+	public void execute() {
+		super.execute();
+		setUndoActivity(createUndoActivity());
+		getUndoActivity().setAffectedFigures(view().selectionZOrdered());
+		FigureEnumeration fe = getUndoActivity().getAffectedFigures();
+		while (fe.hasNextFigure()) {
+			view().drawing().sendToBack(fe.nextFigure());
+		}
+		view().checkDamage();
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 32:</b> &nbsp; 2 fragments, nominal size 18 lines, similarity 92%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2891')" href="javascript:;">
+JHotDraw/standard/ChangeConnectionHandle.java: 92-111
+</a>
+<div class="mid" id="frag2891" style="display:none"><pre>
+	public void invokeStep (int x, int y, int anchorX, int anchorY, DrawingView view) {
+		Point p = new Point(x, y);
+		Figure f = findConnectableFigure(x, y, view.drawing());
+		// track the figure containing the mouse
+		if (f != getTargetFigure()) {
+			if (getTargetFigure() != null) {
+				getTargetFigure().connectorVisibility(false, null);
+			}
+			setTargetFigure(f);
+			if (getTargetFigure() != null) {
+				getTargetFigure().connectorVisibility(true, getConnection());
+			}
+		}
+
+		Connector target = findConnectionTarget(p.x, p.y, view.drawing());
+		if (target != null) {
+			p = Geom.center(target.displayBox());
+		}
+		setPoint(p.x, p.y);
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3053')" href="javascript:;">
+JHotDraw/standard/ConnectionHandle.java: 74-93
+</a>
+<div class="mid" id="frag3053" style="display:none"><pre>
+	public void invokeStep (int x, int y, int anchorX, int anchorY, DrawingView view) {
+		Point p = new Point(x,y);
+		Figure f = findConnectableFigure(x, y, view.drawing());
+		// track the figure containing the mouse
+		if (f != getTargetFigure()) {
+			if (getTargetFigure() != null) {
+				getTargetFigure().connectorVisibility(false, null);
+			}
+			setTargetFigure(f);
+			if (getTargetFigure() != null) {
+				getTargetFigure().connectorVisibility(true, getConnection());
+			}
+		}
+
+		Connector target = findConnectionTarget(p.x, p.y, view.drawing());
+		if (target != null) {
+			p = Geom.center(target.displayBox());
+		}
+		getConnection().endPoint(p.x, p.y);
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 33:</b> &nbsp; 8 fragments, nominal size 11 lines, similarity 70%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2905')" href="javascript:;">
+JHotDraw/standard/ChangeConnectionHandle.java: 174-185
+</a>
+<div class="mid" id="frag2905" style="display:none"><pre>
+	private Figure findConnectableFigure(int x, int y, Drawing drawing) {
+		FigureEnumeration fe = drawing.figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			if (!figure.includes(getConnection()) &amp;&amp; figure.canConnect()) {
+				if (figure.containsPoint(x, y)) {
+					return figure;
+				}
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2992')" href="javascript:;">
+JHotDraw/standard/CompositeFigure.java: 434-443
+</a>
+<div class="mid" id="frag2992" style="display:none"><pre>
+	public Figure findFigure(int x, int y) {
+		FigureEnumeration fe = figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			if (figure.containsPoint(x, y)) {
+				return figure;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3066')" href="javascript:;">
+JHotDraw/standard/ConnectionHandle.java: 142-152
+</a>
+<div class="mid" id="frag3066" style="display:none"><pre>
+	private Figure findConnectableFigure(int x, int y, Drawing drawing) {
+		FigureEnumeration fe = drawing.figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			if (!figure.includes(getConnection()) &amp;&amp; figure.canConnect() 
+				&amp;&amp; figure.containsPoint(x, y)) {
+				return figure;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3115')" href="javascript:;">
+JHotDraw/standard/ConnectionTool.java: 314-324
+</a>
+<div class="mid" id="frag3115" style="display:none"><pre>
+	protected Figure findConnectableFigure(int x, int y, Drawing drawing) {
+		FigureEnumeration fe = drawing.figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			if (!figure.includes(getConnection()) &amp;&amp; figure.canConnect()
+				&amp;&amp; figure.containsPoint(x, y)) {
+				return figure;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+</tr><tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3677')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 533-544
+</a>
+<div class="mid" id="frag3677" style="display:none"><pre>
+	public Handle findHandle(int x, int y) {
+		Handle handle;
+
+		HandleEnumeration he = selectionHandles();
+		while (he.hasNextHandle()) {
+			handle = he.nextHandle();
+			if (handle.containsPoint(x, y)) {
+				return handle;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2995')" href="javascript:;">
+JHotDraw/standard/CompositeFigure.java: 448-458
+</a>
+<div class="mid" id="frag2995" style="display:none"><pre>
+	public Figure findFigure(Rectangle r) {
+		FigureEnumeration fe = figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			Rectangle fr = figure.displayBox();
+			if (r.intersects(fr)) {
+				return figure;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3002')" href="javascript:;">
+JHotDraw/standard/CompositeFigure.java: 490-504
+</a>
+<div class="mid" id="frag3002" style="display:none"><pre>
+	public Figure findFigure(Rectangle r, Figure without) {
+		if (without == null) {
+			return findFigure(r);
+		}
+
+		FigureEnumeration fe = figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			Rectangle fr = figure.displayBox();
+			if (r.intersects(fr) &amp;&amp; !figure.includes(without)) {
+				return figure;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2998')" href="javascript:;">
+JHotDraw/standard/CompositeFigure.java: 469-482
+</a>
+<div class="mid" id="frag2998" style="display:none"><pre>
+	public Figure findFigureWithout(int x, int y, Figure without) {
+		if (without == null) {
+			return findFigure(x, y);
+		}
+
+		FigureEnumeration fe = figuresReverse();
+		while (fe.hasNextFigure()) {
+			Figure figure = fe.nextFigure();
+			if (figure.containsPoint(x, y) &amp;&amp; !figure.includes(without)) {
+				return figure;
+			}
+		}
+		return null;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 34:</b> &nbsp; 2 fragments, nominal size 12 lines, similarity 88%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2933')" href="javascript:;">
+JHotDraw/standard/ChopBoxConnector.java: 41-54
+</a>
+<div class="mid" id="frag2933" style="display:none"><pre>
+	public Point findStart(ConnectionFigure connection) {
+		Figure startFigure = connection.getStartConnector().owner();
+		Rectangle r2 = connection.getEndConnector().displayBox();
+		Point r2c = null;
+
+		if (connection.pointCount() == 2) {
+			r2c = new Point(r2.x + r2.width/2, r2.y + r2.height/2);
+		 }
+		 else {
+			r2c = connection.pointAt(1);
+		}
+
+		return chop(startFigure, r2c);
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2936')" href="javascript:;">
+JHotDraw/standard/ChopBoxConnector.java: 56-69
+</a>
+<div class="mid" id="frag2936" style="display:none"><pre>
+	public Point findEnd(ConnectionFigure connection) {
+		Figure endFigure = connection.getEndConnector().owner();
+		Rectangle r1 = connection.getStartConnector().displayBox();
+		Point r1c = null;
+
+		if (connection.pointCount() == 2) {
+			r1c = new Point(r1.x + r1.width/2, r1.y + r1.height/2);
+		}
+		else {
+			r1c = connection.pointAt(connection.pointCount()-2);
+		}
+
+		return chop(endFigure, r1c);
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 35:</b> &nbsp; 2 fragments, nominal size 10 lines, similarity 85%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2968')" href="javascript:;">
+JHotDraw/standard/CompositeFigure.java: 277-289
+</a>
+<div class="mid" id="frag2968" style="display:none"><pre>
+	private void assignFiguresToPredecessorZValue(int lowerBound, int upperBound) {
+		// cannot shift figures to a lower layer if the lower bound is
+		// already the first layer.
+		if (upperBound &gt;= fFigures.size()) {
+			upperBound = fFigures.size() - 1;
+		}
+
+		for (int i = upperBound; i &gt;= lowerBound; i--) {
+			Figure currentFigure = (Figure)fFigures.get(i);
+			Figure predecessorFigure = (Figure)fFigures.get(i - 1);
+			currentFigure.setZValue(predecessorFigure.getZValue());
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag2971')" href="javascript:;">
+JHotDraw/standard/CompositeFigure.java: 291-301
+</a>
+<div class="mid" id="frag2971" style="display:none"><pre>
+	private void assignFiguresToSuccessorZValue(int lowerBound, int upperBound) {
+		if (upperBound &gt;= fFigures.size()) {
+			upperBound = fFigures.size() - 1;
+		}
+
+		for (int i = upperBound; i &gt;= lowerBound; i--) {
+			Figure currentFigure = (Figure)fFigures.get(i);
+			Figure successorFigure = (Figure)fFigures.get(i + 1);
+			currentFigure.setZValue(successorFigure.getZValue());
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 36:</b> &nbsp; 2 fragments, nominal size 11 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3270')" href="javascript:;">
+JHotDraw/standard/FigureAndEnumerator.java: 30-41
+</a>
+<div class="mid" id="frag3270" style="display:none"><pre>
+	public Figure nextFigure() {
+		if (myFE1.hasNextFigure()) {
+			return myFE1.nextFigure();
+		}
+		else if (myFE2.hasNextFigure()) {
+			return myFE2.nextFigure();
+		}
+		else {
+			// todo: throw exception
+			return null;
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3316')" href="javascript:;">
+JHotDraw/standard/HandleAndEnumerator.java: 33-44
+</a>
+<div class="mid" id="frag3316" style="display:none"><pre>
+	public Handle nextHandle() {
+		if (myHE1.hasNextHandle()) {
+			return myHE1.nextHandle();
+		}
+		else if (myHE2.hasNextHandle()) {
+			return myHE2.nextHandle();
+		}
+		else {
+			// todo: throw exception
+			return null;
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 37:</b> &nbsp; 2 fragments, nominal size 10 lines, similarity 71%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3407')" href="javascript:;">
+JHotDraw/standard/NullDrawingView.java: 417-426
+</a>
+<div class="mid" id="frag3407" style="display:none"><pre>
+	public synchronized static DrawingView getManagedDrawingView(DrawingEditor editor) {
+		if (drawingViewManager.containsKey(editor)) {
+			return (DrawingView)drawingViewManager.get(editor);
+		}
+		else {
+			DrawingView newDrawingView = new NullDrawingView(editor);
+			drawingViewManager.put(editor, newDrawingView);
+			return newDrawingView;
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag4150')" href="javascript:;">
+JHotDraw/util/Iconkit.java: 115-124
+</a>
+<div class="mid" id="frag4150" style="display:none"><pre>
+	public Image loadImage(String filename) {
+		if (fMap.containsKey(filename)) {
+			return (Image) fMap.get(filename);
+		}
+		Image image = loadImageResource(filename);
+		if (image != null) {
+			fMap.put(filename, image);
+		}
+		return image;
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 38:</b> &nbsp; 2 fragments, nominal size 14 lines, similarity 80%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3704')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 673-686
+</a>
+<div class="mid" id="frag3704" style="display:none"><pre>
+	public void drawAll(Graphics g) {
+		boolean isPrinting = g instanceof PrintGraphics;
+		drawBackground(g);
+		if ((fBackgrounds != null) &amp;&amp; !isPrinting) {
+			drawPainters(g, fBackgrounds);
+		}
+		drawDrawing(g);
+		if ((fForegrounds != null) &amp;&amp; !isPrinting) {
+			drawPainters(g, fForegrounds);
+		}
+		if (!isPrinting) {
+			drawHandles(g);
+		}
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3708')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 694-707
+</a>
+<div class="mid" id="frag3708" style="display:none"><pre>
+   public void draw(Graphics g, FigureEnumeration fe) {
+		boolean isPrinting = g instanceof PrintGraphics;
+		//drawBackground(g);
+		if ((fBackgrounds != null) &amp;&amp; !isPrinting) {
+			drawPainters(g, fBackgrounds);
+		}
+		drawing().draw(g, fe);
+		if ((fForegrounds != null) &amp;&amp; !isPrinting) {
+			drawPainters(g, fForegrounds);
+		}
+		if (!isPrinting) {
+			drawHandles(g);
+		}
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 39:</b> &nbsp; 3 fragments, nominal size 11 lines, similarity 77%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3751')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 922-933
+</a>
+<div class="mid" id="frag3751" style="display:none"><pre>
+		public void mousePressed(MouseEvent e) {
+			try {
+				requestFocus(); // JDK1.1
+				Point p = constrainPoint(new Point(e.getX(), e.getY()));
+				setLastClick(new Point(e.getX(), e.getY()));
+				tool().mouseDown(e, p.x, p.y);
+				checkDamage();
+			}
+			catch (Throwable t) {
+				handleMouseEventException(t);
+			}
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3754')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 939-948
+</a>
+<div class="mid" id="frag3754" style="display:none"><pre>
+		public void mouseReleased(MouseEvent e) {
+			try {
+				Point p = constrainPoint(new Point(e.getX(), e.getY()));
+				tool().mouseUp(e, p.x, p.y);
+				checkDamage();
+			}
+			catch (Throwable t) {
+				handleMouseEventException(t);
+			}
+		}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3757')" href="javascript:;">
+JHotDraw/standard/StandardDrawingView.java: 956-965
+</a>
+<div class="mid" id="frag3757" style="display:none"><pre>
+		public void mouseDragged(MouseEvent e) {
+			try {
+				Point p = constrainPoint(new Point(e.getX(), e.getY()));
+				tool().mouseDrag(e, p.x, p.y);
+				checkDamage();
+			}
+			catch (Throwable t) {
+				handleMouseEventException(t);
+			}
+		}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 40:</b> &nbsp; 2 fragments, nominal size 30 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3894')" href="javascript:;">
+JHotDraw/util/Bounds.java: 388-417
+</a>
+<div class="mid" id="frag3894" style="display:none"><pre>
+			if (!intersectsPoint(beginPoint2D)) {
+				if (beginPoint2D.getY() &gt; _dY2) {
+					double x = ((_dY2 - beginPoint2D.getY()) / dSlope) + beginPoint2D.getX();
+					if ((x &gt;= _dX1) &amp;&amp; (x &lt;= _dX2)) {
+						beginPoint2D.setLocation(x, beginPoint2D.getY());
+						beginPoint2D.setLocation(beginPoint2D.getX(), _dY2);
+					}
+				}
+				if (beginPoint2D.getY() &lt; _dY1) {
+					double x = ((_dY1 - beginPoint2D.getY()) / dSlope) + beginPoint2D.getX();
+					if ((x &gt;= _dX1) &amp;&amp; (x &lt;= _dX2)) {
+						beginPoint2D.setLocation(x, beginPoint2D.getY());
+						beginPoint2D.setLocation(beginPoint2D.getX(), _dY1);
+					}
+				}
+				if (beginPoint2D.getX() &gt; _dX2) {
+					double y = dSlope*(_dX2 - beginPoint2D.getX()) + beginPoint2D.getY();
+					if ((y &gt;= _dY1) &amp;&amp; (y &lt;= _dY2)) {
+						beginPoint2D.setLocation(_dX2, beginPoint2D.getY());
+						beginPoint2D.setLocation(beginPoint2D.getX(), y);
+					}
+				}
+				if (beginPoint2D.getX() &lt; _dX1) {
+					double y = dSlope*(_dX1 - beginPoint2D.getX()) + beginPoint2D.getY();
+					if ((y &gt;= _dY1) &amp;&amp; (y &lt;= _dY2)) {
+						beginPoint2D.setLocation(_dX1, beginPoint2D.getY());
+						beginPoint2D.setLocation(beginPoint2D.getX(), y);
+					}
+				}
+			}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag3903')" href="javascript:;">
+JHotDraw/util/Bounds.java: 418-447
+</a>
+<div class="mid" id="frag3903" style="display:none"><pre>
+			if (!intersectsPoint(endPoint2D)) {
+				if (endPoint2D.getY() &gt; _dY2) {
+					double x = ((_dY2 - beginPoint2D.getY()) / dSlope) + beginPoint2D.getX();
+					if ((x &gt;= _dX1) &amp;&amp; (x &lt;= _dX2)) {
+						endPoint2D.setLocation(x, endPoint2D.getY());
+						endPoint2D.setLocation(endPoint2D.getX(), _dY2);
+					}
+				}
+				if (endPoint2D.getY() &lt; _dY1) {
+					double x = ((_dY1 - beginPoint2D.getY()) / dSlope) + beginPoint2D.getX();
+					if ((x &gt;= _dX1) &amp;&amp; (x &lt;= _dX2)) {
+						endPoint2D.setLocation(x, endPoint2D.getY());
+						endPoint2D.setLocation(endPoint2D.getX(), _dY1);
+					}
+				}
+				if (endPoint2D.getX() &gt; _dX2) {
+					double y = dSlope*(_dX2 - beginPoint2D.getX()) + beginPoint2D.getY();
+					if ((y &gt;= _dY1) &amp;&amp; (y &lt;= _dY2)) {
+						endPoint2D.setLocation(_dX2, endPoint2D.getY());
+						endPoint2D.setLocation(endPoint2D.getX(), y);
+					}
+				}
+				if (endPoint2D.getX() &lt; _dX1) {
+					double y = dSlope*(_dX1 - beginPoint2D.getX()) + beginPoint2D.getY();
+					if ((y &gt;= _dY1) &amp;&amp; (y &lt;= _dY2)) {
+						endPoint2D.setLocation(_dX1, endPoint2D.getY());
+						endPoint2D.setLocation(endPoint2D.getX(), y);
+					}
+				}
+			}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<br>
+<table style="width:1000px; border:2px solid lightgrey; border-radius:8px;">
+<tr><td style="background-color:white">
+<p style="font-size:14pt"><b>Class 41:</b> &nbsp; 2 fragments, nominal size 14 lines, similarity 100%</p>
+<table cellpadding=4 border=2>
+<tr>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag4250')" href="javascript:;">
+JHotDraw/util/RedoCommand.java: 33-51
+</a>
+<div class="mid" id="frag4250" style="display:none"><pre>
+	public void execute() {
+		super.execute();
+		UndoManager um = getDrawingEditor().getUndoManager();
+		if ((um == null) || !um.isRedoable()) {
+			return;
+		}
+		
+		Undoable lastRedoable = um.popRedo();
+		// Execute redo
+		boolean hasBeenUndone = lastRedoable.redo();
+		// Add to undo stack
+		if (hasBeenUndone &amp;&amp; lastRedoable.isUndoable()) {
+			um.pushUndo(lastRedoable);
+		}
+			
+		lastRedoable.getDrawingView().checkDamage();
+
+		getDrawingEditor().figureSelectionChanged(lastRedoable.getDrawingView());
+	}
+</pre></div>
+</td>
+<td width="auto">
+<a onclick="javascript:ShowHide('frag4456')" href="javascript:;">
+JHotDraw/util/UndoCommand.java: 39-58
+</a>
+<div class="mid" id="frag4456" style="display:none"><pre>
+	public void execute() {
+		super.execute();
+		UndoManager um = getDrawingEditor().getUndoManager();
+
+		if ((um == null) || !um.isUndoable()) {
+			return;
+		}
+		
+		Undoable lastUndoable = um.popUndo();
+		// Execute undo
+		boolean hasBeenUndone = lastUndoable.undo();
+
+		// Add to redo stack
+		if (hasBeenUndone &amp;&amp; lastUndoable.isRedoable()) {
+			um.pushRedo(lastUndoable);
+		}
+		lastUndoable.getDrawingView().checkDamage();
+		
+		getDrawingEditor().figureSelectionChanged(lastUndoable.getDrawingView());
+	}
+</pre></div>
+</td>
+</tr><tr>
+</tr>
+</table>
+</td></tr>
+</table>
+<script language="JavaScript">
+function ShowHide(divId) { 
+    if(document.getElementById(divId).style.display == 'none') {
+        document.getElementById(divId).style.display='block';
+    } else { 
+        document.getElementById(divId).style.display = 'none';
+    } 
+}
+</script>
+</body>
+</html>
